@@ -1,13 +1,12 @@
 {%- assign first = section.blocks.first -%}
 <section class="hero" id="flavors" aria-labelledby="h-{{ section.id }}" style="--flavor:{{ first.settings.color }}">
   <div class="wrap hero-in">
-    <h1 id="h-{{ section.id }}" class="ld" style="--d:.05s">{{ section.settings.heading | escape }}</h1>
-    {%- assign pills = section.settings.pills | split: ',' -%}
-    <p class="kick ld" style="--d:.1s">{% for pl in pills %}<span class="pill">{{ pl | strip | escape }}</span>{% endfor %}{% if section.settings.kicker != blank %}<b><span class="dot" aria-hidden="true" style="display:inline-block;margin-right:10px;vertical-align:1px"></span>{{ section.settings.kicker | escape }}</b>{% endif %}</p>
+    <h2 id="h-{{ section.id }}" class="hh rv">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.kicker != blank -%}<p class="kick rv" style="--d:.06s">{{ section.settings.kicker | escape }}</p>{%- endif -%}
     <ul class="index" role="tablist" aria-label="Flavors" aria-orientation="vertical">
       {%- for block in section.blocks -%}
         {%- assign p = block.settings.product -%}
-        <li role="presentation" class="ld" style="--d:.{{ forloop.index | times: 8 | plus: 4 }}s" {{ block.shopify_attributes }}>
+        <li role="presentation" class="rv" style="--d:.{{ forloop.index | times: 6 | plus: 4 }}s" {{ block.shopify_attributes }}>
           <button role="tab" id="t-{{ block.id }}" aria-controls="p-{{ section.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}
             data-f="{{ block.id }}" data-bg="{{ block.settings.color }}" data-who="{{ block.settings.who | escape }}" data-taste="{{ block.settings.taste | escape }}" data-facts="{{ block.settings.facts | escape }}"
             data-name="{{ p.title | default: block.settings.name | escape }}" data-href="{{ p.url | default: '#' }}" data-from="{% if p %}6-pack from {{ p.price_min | money }}{% endif %}">
@@ -17,7 +16,7 @@
       {%- endfor -%}
     </ul>
     {%- if first -%}{%- assign fp = first.settings.product -%}
-    <div class="panel ld" style="--d:.38s" id="p-{{ section.id }}" role="tabpanel" aria-labelledby="t-{{ first.id }}" aria-live="polite">
+    <div class="panel rv" style="--d:.28s" id="p-{{ section.id }}" role="tabpanel" aria-labelledby="t-{{ first.id }}" aria-live="polite">
       <div>
         <p class="who" data-k="who">{{ first.settings.who | escape }}</p>
         <p class="taste" data-k="taste">{{ first.settings.taste | escape }}</p>
@@ -39,10 +38,9 @@
   </div>
 </section>
 {% schema %}
-{"name":"Flavor index hero","settings":[
-{"type":"text","id":"heading","label":"Heading","default":"Pickle juice you actually want to drink."},
-{"type":"text","id":"pills","label":"Fact pills (comma separated)","default":"5 electrolytes, Real cucumber & dill, A full 12 oz"},
-{"type":"text","id":"kicker","label":"Lead-in to the flavor list","default":"Pick your personality:"},
+{"name":"Flavor picker","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"Pick your personality."},
+{"type":"text","id":"kicker","label":"Line under the heading","default":"Three flavors. Three personalities. One PiCKiE obsession."},
 {"type":"text","id":"sticker_top","label":"Sticker top","default":"12 oz"},
 {"type":"text","id":"sticker_bottom","label":"Sticker bottom","default":"not a shot"}],
 "max_blocks":4,
@@ -54,5 +52,5 @@
 {"type":"textarea","id":"taste","label":"Taste description"},
 {"type":"text","id":"facts","label":"Quick facts","default":"2g sugar · 15 calories · 12 oz"},
 {"type":"image_picker","id":"image","label":"Bottle image override"}]}],
-"presets":[{"name":"Flavor index hero","blocks":[{"type":"flavor"},{"type":"flavor"},{"type":"flavor"}]}]}
+"presets":[{"name":"Flavor picker","blocks":[{"type":"flavor"},{"type":"flavor"},{"type":"flavor"}]}]}
 {% endschema %}

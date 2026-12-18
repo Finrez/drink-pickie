@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>(function(d){d.classList.add('js');{% if template.name == 'index' %}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('jh-anim');setTimeout(function(){if(!window.__jhRan)d.classList.remove('jh-anim')},2500)}{% endif %}})(document.documentElement)</script>
   <title>{{ page_title }}{% if current_page != 1 %} – Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
   {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   <link rel="canonical" href="{{ canonical_url }}">

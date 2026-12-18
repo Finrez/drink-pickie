@@ -1,5 +1,9 @@
 {
   "sections": {
+    "hero": {
+      "type": "juice-hero",
+      "settings": {}
+    },
     "flavors": {
       "type": "flavor-index",
       "blocks": {
@@ -40,9 +44,8 @@
         "flavor_3"
       ],
       "settings": {
-        "heading": "Pickle juice you actually want to drink.",
-        "pills": "5 electrolytes, Real cucumber & dill, A full 12 oz",
-        "kicker": "Pick your personality:"
+        "heading": "Pick your personality.",
+        "kicker": "Three flavors. Three personalities. One PiCKiE obsession."
       }
     },
     "sipper": {
@@ -371,6 +374,7 @@
     }
   },
   "order": [
+    "hero",
     "flavors",
     "sipper",
     "label",

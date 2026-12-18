@@ -51,7 +51,7 @@ nav.main a:hover{text-decoration:underline;text-decoration-thickness:2px;text-un
 /* HERO — index as hero */
 .hero{background:var(--flavor);transition:background-color .6s var(--ease-out);border-bottom:var(--line);position:relative;overflow:clip}
 .hero-in{position:relative;padding:clamp(40px,6vw,72px) 0 clamp(48px,6vw,80px)}
-.hero h1{font-size:clamp(36px,4.4vw,64px);line-height:1;letter-spacing:-.02em;max-width:min(860px,64%);position:relative;z-index:2}
+.hero .hh{font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.02em;max-width:min(860px,64%);position:relative;z-index:2}
 .hero .kick{font:600 clamp(18px,1.7vw,23px)/1.3 Fredoka,sans-serif;margin:clamp(14px,1.6vw,20px) 0 clamp(16px,2vw,28px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:min(720px,54%);position:relative;z-index:2}
 .hero .kick .dot{width:13px;height:13px;border-radius:50%;background:var(--ink);flex:0 0 auto}
 .hero .kick b{white-space:nowrap}
@@ -258,7 +258,8 @@ footer li a:hover{text-decoration:underline}
   .hero-in{display:flex;flex-direction:column;padding-top:28px}
   .stage{position:relative;right:auto;top:auto;translate:none;width:min(66vw,320px);margin:0 auto 28px;order:-1}
   .index,.panel{max-width:none}
-  .hero h1{order:-2;max-width:none;margin-bottom:24px;font-size:clamp(34px,9.6vw,52px)}
+  .hero .hh{order:-2;max-width:none;margin-bottom:12px;font-size:clamp(38px,10vw,56px)}
+  .hero .kick{order:-2}
   .hero .kick{max-width:none;margin-top:0}
   .index .nm{font-size:clamp(38px,11vw,64px)}
   .panel{grid-template-columns:1fr;gap:20px}
@@ -560,6 +561,52 @@ html.motion .e5:not(.in) .lbar i{transform:scaleX(0)}
   .other{grid-template-columns:88px minmax(0,1fr)}
   .nf{max-width:none}
 }
+
+/* ===== pickle-juice hero ===== */
+.jh{background:var(--lime);border-bottom:var(--line);position:relative;overflow:clip}
+.jh-in{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(36px,5vw,72px) 0 clamp(48px,5.5vw,84px)}
+.jh-copy{position:relative;min-width:0}
+.jh-h{font:700 clamp(86px,12.4vw,192px)/.84 Fredoka,sans-serif;letter-spacing:-.035em;margin:0}
+.jh-l{display:block;overflow:hidden;padding:.1em .14em .3em;margin:-.1em -.14em -.3em}
+.jh-juice{margin-bottom:-.12em}
+.jh-w{display:inline-block;position:relative;transform-origin:50% 85%}
+.jh-zap{position:absolute;left:0;top:0;color:#F4FFB0;-webkit-text-stroke:0;pointer-events:none;opacity:0}
+.jh-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.28em;margin-top:.5em;font:600 clamp(26px,3.1vw,46px)/1 Fredoka,sans-serif;letter-spacing:-.01em;transform-origin:0 50%}
+.jh-sub b{background:var(--ink);color:var(--lime);border-radius:.28em;padding:.06em .3em .14em}
+.jh-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:22px 0 0;padding:0}
+.jh-chips li{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:700;font-size:17px;box-shadow:3px 3px 0 var(--ink)}
+.jh-lede{margin-top:22px;font-size:clamp(17px,1.5vw,20px);max-width:30em;line-height:1.5}
+.jh-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.jh-art{position:relative;justify-self:center;width:min(100%,460px)}
+.jh-pick{display:block;width:100%;height:auto;position:relative;z-index:2;transform-origin:50% 95%}
+.jh-shadow{position:absolute;left:12%;right:8%;bottom:-8px;height:28px;border-radius:50%;background:var(--ink);opacity:.16;z-index:1}
+.jh-badge{position:absolute;left:-30%;top:auto;bottom:16%;z-index:3;width:clamp(136px,13vw,184px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-content:center;text-align:center;font:600 clamp(14px,1.15vw,17px)/1.12 Fredoka,sans-serif;transform:rotate(8deg);padding:10px}
+.jh-badge b{display:block;font-size:2.5em;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.jh-badge small{display:block;font-size:.82em;color:var(--paper);margin-top:3px}
+.jh-fx{position:absolute;inset:0;pointer-events:none;z-index:6}
+.jh-drop{position:absolute;left:0;top:0;width:var(--ds);height:var(--ds);margin:calc(var(--ds) / -2) 0 0 calc(var(--ds) / -2);border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font:700 calc(var(--ds) * .38)/1 Fredoka,sans-serif;border:4px solid var(--paper);box-shadow:0 0 0 4px var(--ink),inset -7px -7px 0 rgba(214,242,59,.2);opacity:0}
+.jh-ring{position:absolute;left:0;top:0;width:calc(var(--ds) * 2.1);height:calc(var(--ds) * .62);margin:calc(var(--ds) * -.31) 0 0 calc(var(--ds) * -1.05);border:6px solid #F4FFB0;border-radius:50%;box-shadow:0 0 0 3px var(--ink),inset 0 0 0 3px var(--ink);opacity:0}
+.jh-spark{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#F4FFB0;border:3px solid var(--ink);opacity:0}
+/* start states only while the intro plays (never without JS or with reduced motion) */
+html.jh-anim .jh-w{transform:translateY(115%)}
+html.jh-anim .jh-sub,html.jh-anim .jh-chips li,html.jh-anim .jh-lede,html.jh-anim .jh-cta,html.jh-anim .jh-pick,html.jh-anim .jh-shadow{opacity:0}
+html.jh-anim .jh-badge{transform:scale(0) rotate(-22deg)}
+@media (max-width:980px){
+  .jh-in{grid-template-columns:1fr;padding-top:28px;gap:0}
+  .jh-copy{display:contents}
+  .jh-h{order:1}
+  .jh-art{order:2;width:min(60vw,320px);justify-self:end;margin:8px 4px 0 0}
+  .jh-chips{order:3;margin-top:20px}.jh-lede{order:4}.jh-cta{order:5}
+  .jh-badge{left:-56%;top:14%;bottom:auto;width:clamp(128px,36vw,170px);font-size:14px}
+  .jh-chips li{min-height:40px;padding:0 14px;font-size:15px}
+}
+@media (max-width:560px){.jh-h{font-size:clamp(78px,24vw,110px)}.jh-sub{font-size:clamp(24px,7.4vw,32px)}}
+@media print{html.jh-anim .jh-w,html.jh-anim .jh-badge{transform:none}html.jh-anim .jh-sub,html.jh-anim .jh-chips li,html.jh-anim .jh-lede,html.jh-anim .jh-cta,html.jh-anim .jh-pick{opacity:1}}
+
+.jh-band{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;border-top:var(--line)}
+.jh-band span{display:inline-block;padding:16px 0;font:600 clamp(17px,1.6vw,22px)/1 Fredoka,sans-serif}
+.jh-band em{font-style:normal;color:var(--lime);margin:0 20px}
+html.jh-anim .jh-band span{opacity:0}
 
 /* ===== Shopify theme additions ===== */
 .cart{position:relative}
