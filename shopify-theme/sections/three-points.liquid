@@ -1,0 +1,9 @@
+<section class="sec ink" aria-labelledby="h-{{ section.id }}"><div class="wrap">
+  <h2 id="h-{{ section.id }}" class="rv" style="font-size:clamp(36px,4.6vw,64px);line-height:1;margin-bottom:40px;color:var(--lime)">{{ section.settings.heading | escape }}</h2>
+  <ul class="three">{%- for block in section.blocks -%}<li class="rv" style="--d:.{{ forloop.index0 | times: 8 }}s" {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></li>{%- endfor -%}</ul>
+  {%- if section.settings.button_label != blank -%}<a class="btn" style="margin-top:48px" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+</div></section>
+{% schema %}
+{"name":"Three points on ink","settings":[{"type":"text","id":"heading","label":"Heading"},{"type":"text","id":"button_label","label":"Button"},{"type":"url","id":"button_link","label":"Button link"}],
+"blocks":[{"type":"point","name":"Point","settings":[{"type":"text","id":"title","label":"Title"},{"type":"textarea","id":"text","label":"Text"}]}],"presets":[{"name":"Three points on ink"}]}
+{% endschema %}

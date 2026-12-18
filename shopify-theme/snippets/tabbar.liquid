@@ -1,0 +1,25 @@
+{%- liquid
+  assign shop_url = routes.all_products_collection_url
+  if settings.shop_collection != blank
+    assign shop_url = settings.shop_collection.url
+  endif
+-%}
+<nav class="tabbar" aria-label="Quick links">
+{%- case template.name -%}
+{%- when 'index' -%}
+  <a class="t" href="#flavors" data-sec="flavors" style="--i:0">{% render 'icon', icon: 'flavors' %}Flavors</a>
+  <a class="t" href="#label" data-sec="label" style="--i:1">{% render 'icon', icon: 'label' %}Label</a>
+  <a class="t" href="#reviews" data-sec="reviews" style="--i:2">{% render 'icon', icon: 'reviews' %}Reviews</a>
+  <a class="cta" href="#shop" style="--i:3">Shop<span class="w">&nbsp;now</span></a>
+{%- when 'product' -%}
+  <a class="t" href="{{ shop_url }}" style="--i:0">{% render 'icon', icon: 'shop' %}Shop</a>
+  <a class="t" href="#nutrition" data-sec="nutrition" style="--i:1">{% render 'icon', icon: 'label' %}Label</a>
+  <a class="t" href="{{ settings.faq_page.url | default: '/pages/faq' }}" style="--i:2">{% render 'icon', icon: 'faq' %}FAQ</a>
+  <a class="cta" href="#buy" style="--i:3">Buy<span class="w">&nbsp;now</span></a>
+{%- else -%}
+  <a class="t" href="{{ shop_url }}" style="--i:0">{% render 'icon', icon: 'shop' %}Shop</a>
+  <a class="t" href="{{ routes.root_url }}#flavors" style="--i:1">{% render 'icon', icon: 'flavors' %}Flavors</a>
+  <a class="t" href="{{ settings.faq_page.url | default: '/pages/faq' }}" style="--i:2">{% render 'icon', icon: 'faq' %}FAQ</a>
+  <a class="cta" href="{{ shop_url }}" style="--i:3">Shop<span class="w">&nbsp;now</span></a>
+{%- endcase -%}
+</nav>

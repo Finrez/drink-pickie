@@ -1,0 +1,3 @@
+{%- for block in blocks -%}
+<details class="rv" {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}</summary><div class="a">{{ block.settings.answer }}</div></details>
+{%- endfor -%}

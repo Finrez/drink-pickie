@@ -1,0 +1,45 @@
+{%- liquid
+  assign shop_url = routes.all_products_collection_url
+  if settings.shop_collection != blank
+    assign shop_url = settings.shop_collection.url
+  endif
+-%}
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">{% render 'logo' %}</a>
+    <nav class="main" aria-label="Main"><ul>
+      {%- for link in section.settings.menu.links -%}
+        <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul></nav>
+    <div class="acts">
+      <a class="btn" href="{{ section.settings.cta_link | default: shop_url }}">{{ section.settings.cta_text | escape }}</a>
+      <a class="cart" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} {{ cart.item_count | pluralize: 'item', 'items' }}" id="cart-link">{% render 'icon', icon: 'cart' %}<span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span class="b" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  {%- if settings.shop_collection != blank -%}
+  <div class="drawer-flav" style="--i:0"><p>Pick a flavor</p><div class="chips">
+    {%- for p in settings.shop_collection.products limit: 6 -%}
+      <a class="chip" href="{{ p.url }}" style="--c:{% render 'flavor-color', p: p, fallback: '#ffffff' %}">{{ p.title | escape }}</a>
+    {%- endfor -%}
+  </div></div>
+  {%- endif -%}
+  <ul>
+    {%- for link in section.settings.menu.links -%}
+      <li style="--i:{{ forloop.index }}"><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}<span aria-hidden="true">→</span></a></li>
+    {%- endfor -%}
+  </ul>
+  {%- if section.settings.quiz_link != blank -%}<a class="drawer-quiz" style="--i:8" href="{{ section.settings.quiz_link }}">{{ section.settings.quiz_text | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+</nav>
+{% schema %}
+{"name":"Header","settings":[
+{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},
+{"type":"text","id":"cta_text","label":"Button text","default":"Stock your fridge"},
+{"type":"url","id":"cta_link","label":"Button link"},
+{"type":"text","id":"quiz_text","label":"Menu footer link text","default":"Not sure? Take the flavor quiz"},
+{"type":"url","id":"quiz_link","label":"Menu footer link"}
+]}
+{% endschema %}

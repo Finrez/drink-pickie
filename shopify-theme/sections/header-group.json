@@ -1,0 +1,27 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement",
+      "settings": {
+        "text": "Free shipping on orders $45 and up ·",
+        "link_text": "Try all three in the Triple Threat",
+        "link": "shopify://products/pickie-triple-threat"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "cta_text": "Stock your fridge",
+        "quiz_text": "Not sure? Take the flavor quiz",
+        "quiz_link": "/pages/pickie-personality-quiz"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

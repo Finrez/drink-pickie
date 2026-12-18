@@ -1,0 +1,22 @@
+{%- capture flavor -%}{% render 'flavor-color', p: product, fallback: settings.color_lime %}{%- endcapture -%}
+{%- assign el = product.metafields.custom.electrolytes.value -%}
+<section class="sec" id="nutrition" aria-labelledby="h-{{ section.id }}" style="--flavor:{{ flavor | strip }}">
+  <div class="wrap nf-grid">
+    {% render 'nutrition-facts', product: product %}
+    <div>
+      <h2 id="h-{{ section.id }}" class="rv" style="font-size:clamp(40px,5vw,72px);line-height:1">{{ section.settings.heading | escape }}</h2>
+      {%- if product.metafields.custom.ingredients != blank -%}<p class="ingr-p rv"><b>Ingredients:</b> {{ product.metafields.custom.ingredients }}</p>{%- endif -%}
+      {%- if el -%}
+        {%- assign mx = 1 -%}{%- assign tot = 0 -%}
+        {%- for e in el -%}{%- if e.mg > mx -%}{%- assign mx = e.mg -%}{%- endif -%}{%- assign tot = tot | plus: e.mg -%}{%- endfor -%}
+        <ul class="e5 rv" aria-label="Electrolytes per bottle">
+          {%- for e in el -%}{%- assign w = e.mg | times: 1.0 | divided_by: mx -%}<li><span>{{ e.name }}</span><b>{{ e.mg }} mg</b><span class="lbar" aria-hidden="true"><i style="--w:{{ w }};--d:{{ forloop.index0 | times: 0.08 }}s"></i></span></li>{%- endfor -%}
+          <li class="tot"><span>All five electrolytes</span><b>{{ tot }} mg</b></li>
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Product nutrition","settings":[{"type":"text","id":"heading","label":"Heading","default":"Real ingredients. Nothing to hide."}]}
+{% endschema %}

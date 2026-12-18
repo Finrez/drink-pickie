@@ -1,0 +1,381 @@
+{
+  "sections": {
+    "flavors": {
+      "type": "flavor-index",
+      "blocks": {
+        "flavor_1": {
+          "type": "flavor",
+          "settings": {
+            "product": "pickle-juice-original-dill",
+            "color": "#D6F23B",
+            "who": "For the serious pickle lover.",
+            "taste": "Cucumber-forward, fresh dill and a salty, savory finish. The full pickle experience, made to sip ice cold.",
+            "facts": "2g sugar · 15 calories · 12 oz"
+          }
+        },
+        "flavor_2": {
+          "type": "flavor",
+          "settings": {
+            "product": "pickie-pickle-lemonade",
+            "color": "#FFE45C",
+            "who": "For the pickle curious.",
+            "taste": "Bright lemon, crisp cucumber, sweet + salty + tart. A brighter way into PiCKiE, with a little pickle twist.",
+            "facts": "16g sugar · 70 calories · 12 oz"
+          }
+        },
+        "flavor_3": {
+          "type": "flavor",
+          "settings": {
+            "product": "spicy-mango-pickle",
+            "color": "#FF9248",
+            "who": "For the sweet-heat lover.",
+            "taste": "Ripe mango, crisp cucumber and fresh dill with a cayenne finish.",
+            "facts": "9g sugar · 40 calories · 12 oz"
+          }
+        }
+      },
+      "block_order": [
+        "flavor_1",
+        "flavor_2",
+        "flavor_3"
+      ],
+      "settings": {
+        "heading": "Pick your personality."
+      }
+    },
+    "sipper": {
+      "type": "sipper",
+      "blocks": {
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "Real pickle flavor",
+            "text": "Real cucumber, fresh dill, spices and garlic, not pickle-flavored syrups."
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "title": "All five electrolytes",
+            "text": "Sodium, potassium, magnesium, chloride and calcium in every bottle."
+          }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": {
+            "title": "Made to drink",
+            "text": "Organic cane sugar, no artificial dyes, made in a facility free of the major allergens."
+          }
+        }
+      },
+      "block_order": [
+        "note_1",
+        "note_2",
+        "note_3"
+      ],
+      "settings": {}
+    },
+    "label": {
+      "type": "label-ledger",
+      "blocks": {
+        "flavor_1": {
+          "type": "flavor",
+          "settings": {
+            "name": "Dill Pickle",
+            "color": "#D6F23B",
+            "calories": 15,
+            "sugars": 2,
+            "sodium": 660,
+            "potassium": 200,
+            "magnesium": 50,
+            "chloride": 1300,
+            "calcium": 20,
+            "ingredients": "Water, distilled white vinegar, cucumber, organic cane sugar, sea salt, electrolyte blend, fresh dill, spices, dried garlic."
+          }
+        },
+        "flavor_2": {
+          "type": "flavor",
+          "settings": {
+            "name": "Pickle Lemonade",
+            "color": "#FFE45C",
+            "calories": 70,
+            "sugars": 16,
+            "sodium": 570,
+            "potassium": 200,
+            "magnesium": 50,
+            "chloride": 1190,
+            "calcium": 20,
+            "ingredients": "Water, lemon juice, distilled white vinegar, cucumber, organic cane sugar, sea salt, electrolyte blend, fresh dill, spices."
+          }
+        },
+        "flavor_3": {
+          "type": "flavor",
+          "settings": {
+            "name": "Spicy Mango",
+            "color": "#FF9248",
+            "calories": 40,
+            "sugars": 9,
+            "sodium": 580,
+            "potassium": 250,
+            "magnesium": 55,
+            "chloride": 1190,
+            "calcium": 20,
+            "ingredients": "Water, mango puree, distilled white vinegar, cucumber, organic cane sugar, fresh dill, sea salt, electrolyte blend, spices, cayenne pepper."
+          }
+        }
+      },
+      "block_order": [
+        "flavor_1",
+        "flavor_2",
+        "flavor_3"
+      ],
+      "settings": {}
+    },
+    "film": {
+      "type": "filmstrip",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "caption": "Hot workouts"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "caption": "Beach days"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "caption": "With lunch"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "caption": "Courtside"
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "caption": "After a run"
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "caption": "Poolside"
+          }
+        },
+        "photo_7": {
+          "type": "photo",
+          "settings": {
+            "caption": "On ice"
+          }
+        },
+        "photo_8": {
+          "type": "photo",
+          "settings": {
+            "caption": "Whenever you want a pickle"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "photo_7",
+        "photo_8"
+      ],
+      "settings": {}
+    },
+    "story": {
+      "type": "story-500",
+      "blocks": {
+        "beat_1": {
+          "type": "beat",
+          "settings": {
+            "title": "It started with the jar.",
+            "text": "One of our founders grew up loving that cold, salty sip. Not because it was trendy or a hydration hack. He simply loved the taste."
+          }
+        },
+        "beat_2": {
+          "type": "beat",
+          "settings": {
+            "title": "500+ taste tests later.",
+            "text": "Led by our chemical engineer co-founder, we dialed in real cucumber, dill, vinegar, sea salt, spices and electrolytes until every sip felt crisp and balanced."
+          }
+        },
+        "beat_3": {
+          "type": "beat",
+          "settings": {
+            "title": "Still small. Still listening.",
+            "text": "Every bottle, every batch and every piece of feedback matters. We are building PiCKiE with the people who understand the pickle obsession best."
+          }
+        }
+      },
+      "block_order": [
+        "beat_1",
+        "beat_2",
+        "beat_3"
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "score_1": {
+          "type": "score",
+          "settings": {
+            "percent": 95,
+            "caption": "five stars across 39 Dill Pickle reviews"
+          }
+        },
+        "score_2": {
+          "type": "score",
+          "settings": {
+            "percent": 84,
+            "caption": "five stars across 25 Pickle Lemonade reviews"
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "quote": "PiCKiE has helped me recover faster, and I love that it’s made with clean ingredients and nothing sketchy.",
+            "name": "Kathryn L.",
+            "context": "Post-workout"
+          }
+        },
+        "quote_4": {
+          "type": "quote",
+          "settings": {
+            "quote": "I used to get really bad leg cramps at night, and PiCKiE has become part of my routine.",
+            "name": "Rich A.",
+            "context": "Daily routine"
+          }
+        },
+        "quote_5": {
+          "type": "quote",
+          "settings": {
+            "quote": "PiCKiE keeps me hydrated and feeling normal the next morning.",
+            "name": "Mike C.",
+            "context": "After long days"
+          }
+        }
+      },
+      "block_order": [
+        "score_1",
+        "score_2",
+        "quote_3",
+        "quote_4",
+        "quote_5"
+      ],
+      "settings": {}
+    },
+    "shop": {
+      "type": "pack-builder",
+      "blocks": {
+        "flavor_1": {
+          "type": "flavor",
+          "settings": {
+            "product": "pickle-juice-original-dill"
+          }
+        },
+        "flavor_2": {
+          "type": "flavor",
+          "settings": {
+            "product": "pickie-pickle-lemonade"
+          }
+        },
+        "flavor_3": {
+          "type": "flavor",
+          "settings": {
+            "product": "spicy-mango-pickle"
+          }
+        }
+      },
+      "block_order": [
+        "flavor_1",
+        "flavor_2",
+        "flavor_3"
+      ],
+      "settings": {
+        "bundle": "pickie-triple-threat"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What is PiCKiE made of?",
+            "answer": "<p>Real ingredients and a five-electrolyte blend: cucumber, fresh dill, distilled white vinegar, organic cane sugar, sea salt and spices, plus lemon juice in Pickle Lemonade and mango puree and cayenne in Spicy Mango.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is it just bottled pickle juice?",
+            "answer": "<p>No. Jarred brine is made to preserve pickles. PiCKiE is pickle juice made for drinking, with added electrolytes you typically won’t find in the jar.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Is it salty?",
+            "answer": "<p>Most people brace for it and are surprised it isn’t overpowering. It has the classic brine tang, balanced for drinking.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How much sugar and caffeine?",
+            "answer": "<p>Zero caffeine in every flavor. Dill Pickle has 2g sugar, Spicy Mango 9g and Pickle Lemonade 16g per 12 oz bottle.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Does PiCKiE contain any major allergens?",
+            "answer": "<p>PiCKiE is made in a facility that does not process any of the major allergens.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Is the packaging recyclable?",
+            "answer": "<p>Yes. The bottle, cap and label are designed to be recycled together. Check with your local municipality.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "text": "<p>Still wondering? Email <a href=\"mailto:info@drinkpickie.com\">info@drinkpickie.com</a>.</p>"
+      }
+    }
+  },
+  "order": [
+    "flavors",
+    "sipper",
+    "label",
+    "film",
+    "story",
+    "reviews",
+    "shop",
+    "faq"
+  ]
+}

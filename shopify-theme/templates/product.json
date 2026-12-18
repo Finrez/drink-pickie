@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "nutrition": {
+      "type": "product-nutrition",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Before your first sip.",
+        "use_product_faq": true,
+        "anchor": "product-faq",
+        "text": "<p>More answers on the <a href=\"/pages/faq\">FAQ page</a>.</p>"
+      }
+    },
+    "related": {
+      "type": "related-flavors",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "nutrition",
+    "reviews",
+    "faq",
+    "related"
+  ]
+}

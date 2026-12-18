@@ -1,0 +1,411 @@
+{
+  "pickle-juice-original-dill": {
+    "custom.flavor_color": "#D6F23B",
+    "custom.personality": "For the serious pickle lover.",
+    "custom.highlights": [
+      "Made with real cucumbers",
+      "2,000mg+ electrolytes",
+      "2g sugar per bottle",
+      "Savory dill pickle flavor"
+    ],
+    "custom.ingredients": "Water, Distilled White Vinegar, Cucumber, Organic Cane Sugar, Sea Salt, Electrolyte Blend, Fresh Dill, Spices, Dried Garlic.",
+    "custom.nutrition_facts": {
+      "serving": "12 oz (340g)",
+      "calories": 15,
+      "rows": [
+        {
+          "name": "Total Fat",
+          "amount": "0g",
+          "dv": "0%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Cholesterol",
+          "amount": "0mg",
+          "dv": "0%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Sodium",
+          "amount": "660mg",
+          "dv": "29%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Total Carbohydrate",
+          "amount": "3g",
+          "dv": "1%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Total Sugars",
+          "amount": "2g",
+          "dv": "",
+          "indent": true,
+          "bold": false
+        },
+        {
+          "name": "Includes 2g Added Sugars",
+          "amount": "",
+          "dv": "4%",
+          "indent": true,
+          "bold": false
+        },
+        {
+          "name": "Protein",
+          "amount": "0g",
+          "dv": "",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Calcium",
+          "amount": "20mg",
+          "dv": "2%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Potassium",
+          "amount": "200mg",
+          "dv": "4%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Magnesium",
+          "amount": "50mg",
+          "dv": "10%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Chloride",
+          "amount": "1300mg",
+          "dv": "57%",
+          "indent": false,
+          "bold": false
+        }
+      ]
+    },
+    "custom.electrolytes": [
+      {
+        "name": "Sodium",
+        "mg": 660
+      },
+      {
+        "name": "Potassium",
+        "mg": 200
+      },
+      {
+        "name": "Magnesium",
+        "mg": 50
+      },
+      {
+        "name": "Chloride",
+        "mg": 1300
+      },
+      {
+        "name": "Calcium",
+        "mg": 20
+      }
+    ],
+    "custom.faq": [
+      {
+        "q": "Is this just bottled pickle juice?",
+        "a": "No. Dill Pickle is a full-size 12 oz hydration beverage with five essential electrolytes and flavor from real cucumber, fresh dill, spices and garlic. It satisfies the pickle craving, but it is balanced to sip, not shoot."
+      },
+      {
+        "q": "Is it salty?",
+        "a": "Most people brace for it and are surprised it isn’t overpowering. It has the classic brine tang, balanced for drinking rather than a mouthful of salt."
+      },
+      {
+        "q": "How much sugar and caffeine does it have?",
+        "a": "2g of sugar, 15 calories and zero caffeine per 12 oz bottle."
+      },
+      {
+        "q": "When should I drink it?",
+        "a": "After workouts, on hot days, while golfing, after a sauna, during travel, or whenever regular water isn’t cutting it."
+      },
+      {
+        "q": "Is it dairy-free, gluten-free or vegan friendly?",
+        "a": "Based on the ingredients, it contains no dairy, gluten or animal products. It is not currently certified for these claims, so review the ingredient list if you have specific needs."
+      }
+    ],
+    "custom.review_count": 39,
+    "custom.review_percent": 95
+  },
+  "pickie-pickle-lemonade": {
+    "custom.flavor_color": "#FFE45C",
+    "custom.personality": "For the pickle curious.",
+    "custom.highlights": [
+      "Real lemon juice",
+      "Real cucumber & dill",
+      "Five electrolytes",
+      "Sweet, salty & tart"
+    ],
+    "custom.ingredients": "Water, Lemon Juice, Distilled White Vinegar, Cucumber, Organic Cane Sugar, Sea Salt, Electrolyte Blend, Fresh Dill, Spices.",
+    "custom.nutrition_facts": {
+      "serving": "12 oz (340g)",
+      "calories": 70,
+      "rows": [
+        {
+          "name": "Sodium",
+          "amount": "570mg",
+          "dv": "25%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Total Carbohydrate",
+          "amount": "18g",
+          "dv": "7%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Total Sugars",
+          "amount": "16g",
+          "dv": "",
+          "indent": true,
+          "bold": false
+        },
+        {
+          "name": "Includes 16g Added Sugars",
+          "amount": "",
+          "dv": "32%",
+          "indent": true,
+          "bold": false
+        },
+        {
+          "name": "Vitamin C",
+          "amount": "4mg",
+          "dv": "4%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Calcium",
+          "amount": "20mg",
+          "dv": "2%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Potassium",
+          "amount": "200mg",
+          "dv": "4%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Magnesium",
+          "amount": "50mg",
+          "dv": "10%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Chloride",
+          "amount": "1190mg",
+          "dv": "50%",
+          "indent": false,
+          "bold": false
+        }
+      ]
+    },
+    "custom.electrolytes": [
+      {
+        "name": "Sodium",
+        "mg": 570
+      },
+      {
+        "name": "Potassium",
+        "mg": 200
+      },
+      {
+        "name": "Magnesium",
+        "mg": 50
+      },
+      {
+        "name": "Chloride",
+        "mg": 1190
+      },
+      {
+        "name": "Calcium",
+        "mg": 20
+      }
+    ],
+    "custom.faq": [
+      {
+        "q": "What does it taste like?",
+        "a": "Bright real lemon up front, crisp cucumber in the middle and a salty pickle finish. Sweet, salty and tart."
+      },
+      {
+        "q": "How much sugar is in each bottle?",
+        "a": "16g of sugar and 70 calories per 12 oz bottle, with zero caffeine."
+      },
+      {
+        "q": "I’m not sure I like pickle juice. Should I start here?",
+        "a": "That’s exactly who it’s for: Pickle Lemonade is the brighter way into PiCKiE, with a little pickle twist."
+      }
+    ],
+    "custom.review_count": 25,
+    "custom.review_percent": 84
+  },
+  "spicy-mango-pickle": {
+    "custom.flavor_color": "#FF9248",
+    "custom.personality": "For the sweet-heat lover.",
+    "custom.highlights": [
+      "Made with real mango",
+      "Made with real cucumbers",
+      "Packed with electrolytes",
+      "No artificial dyes"
+    ],
+    "custom.ingredients": "Water, Mango Puree, Distilled White Vinegar, Cucumber, Organic Cane Sugar, Fresh Dill, Sea Salt, Electrolyte Blend, Spices, Cayenne Pepper.",
+    "custom.nutrition_facts": {
+      "serving": "12 oz (340g)",
+      "calories": 40,
+      "rows": [
+        {
+          "name": "Total Fat",
+          "amount": "0g",
+          "dv": "0%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Cholesterol",
+          "amount": "0mg",
+          "dv": "0%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Sodium",
+          "amount": "580mg",
+          "dv": "25%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Total Carbohydrate",
+          "amount": "10g",
+          "dv": "4%",
+          "indent": false,
+          "bold": true
+        },
+        {
+          "name": "Dietary Fiber",
+          "amount": "<1g",
+          "dv": "3%",
+          "indent": true,
+          "bold": false
+        },
+        {
+          "name": "Total Sugars",
+          "amount": "9g",
+          "dv": "",
+          "indent": true,
+          "bold": false
+        },
+        {
+          "name": "Includes 5g Added Sugars",
+          "amount": "",
+          "dv": "10%",
+          "indent": true,
+          "bold": false
+        },
+        {
+          "name": "Protein",
+          "amount": "0g",
+          "dv": "",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Calcium",
+          "amount": "20mg",
+          "dv": "2%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Iron",
+          "amount": "0.2mg",
+          "dv": "2%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Potassium",
+          "amount": "250mg",
+          "dv": "6%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Vitamin C",
+          "amount": "12mg",
+          "dv": "15%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Magnesium",
+          "amount": "55mg",
+          "dv": "15%",
+          "indent": false,
+          "bold": false
+        },
+        {
+          "name": "Chloride",
+          "amount": "1190mg",
+          "dv": "50%",
+          "indent": false,
+          "bold": false
+        }
+      ]
+    },
+    "custom.electrolytes": [
+      {
+        "name": "Sodium",
+        "mg": 580
+      },
+      {
+        "name": "Potassium",
+        "mg": 250
+      },
+      {
+        "name": "Magnesium",
+        "mg": 55
+      },
+      {
+        "name": "Chloride",
+        "mg": 1190
+      },
+      {
+        "name": "Calcium",
+        "mg": 20
+      }
+    ],
+    "custom.faq": [
+      {
+        "q": "What does Spicy Mango taste like?",
+        "a": "Sweet mango, crisp cucumber and dill, with a kick of cayenne pepper."
+      },
+      {
+        "q": "How much sugar is in each bottle?",
+        "a": "Each 12 oz bottle has 40 calories and 9g total sugar, including 5g added sugar."
+      },
+      {
+        "q": "How should I serve it?",
+        "a": "Serve cold. Refrigerate after opening."
+      }
+    ]
+  }
+}

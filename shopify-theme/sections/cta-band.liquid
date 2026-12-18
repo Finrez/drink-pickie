@@ -1,0 +1,7 @@
+<section class="sec ink" aria-labelledby="h-{{ section.id }}"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+  <h2 id="h-{{ section.id }}" class="rv" style="font-size:clamp(36px,4.6vw,64px);line-height:1;color:var(--lime)">{{ section.settings.heading | escape }}</h2>
+  <a class="btn" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a>
+</div></section>
+{% schema %}
+{"name":"Call to action band","settings":[{"type":"text","id":"heading","label":"Heading","default":"Make it your way."},{"type":"text","id":"label","label":"Button","default":"Stock your fridge"},{"type":"url","id":"link","label":"Link"}],"presets":[{"name":"Call to action band"}]}
+{% endschema %}

@@ -1,0 +1,24 @@
+<section class="sec reviews" id="reviews" aria-labelledby="h-{{ section.id }}" style="background:{{ section.settings.bg }}">
+  <div class="wrap">
+    <div class="rev-head">
+      <h2 id="h-{{ section.id }}" class="rv">{{ section.settings.heading | escape }}</h2>
+      <div class="scores rv" style="--d:.08s">
+        {%- for block in section.blocks -%}{%- if block.type == 'score' -%}<p class="score" {{ block.shopify_attributes }}><b><span class="count" data-to="{{ block.settings.percent }}">{{ block.settings.percent }}</span>%</b><span>{{ block.settings.caption | escape }}</span></p>{%- endif -%}{%- endfor -%}
+      </div>
+    </div>
+    <div class="bubbles">
+      {%- for block in section.blocks -%}{%- if block.type == 'quote' -%}<figure class="bubble pop" {{ block.shopify_attributes }}><blockquote>“{{ block.settings.quote | escape }}”</blockquote><figcaption>{{ block.settings.name | escape }}{% if block.settings.context != blank %} · {{ block.settings.context | escape }}{% endif %}</figcaption></figure>{%- endif -%}{%- endfor -%}
+    </div>
+    {%- if section.settings.disclaimer != blank -%}<p class="disc">{{ section.settings.disclaimer | escape }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Reviews","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"Pickle people get it."},
+{"type":"color","id":"bg","label":"Background","default":"#FF9248"},
+{"type":"textarea","id":"disclaimer","label":"Disclaimer","default":"Customer experiences, not health claims. These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."}],
+"blocks":[
+{"type":"score","name":"Score","limit":3,"settings":[{"type":"number","id":"percent","label":"Percent","default":95},{"type":"text","id":"caption","label":"Caption","default":"five stars across 39 Dill Pickle reviews"}]},
+{"type":"quote","name":"Quote","settings":[{"type":"textarea","id":"quote","label":"Quote"},{"type":"text","id":"name","label":"Name"},{"type":"text","id":"context","label":"Context"}]}],
+"presets":[{"name":"Reviews"}]}
+{% endschema %}

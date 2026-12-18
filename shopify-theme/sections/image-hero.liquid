@@ -1,0 +1,8 @@
+<section class="sec" aria-labelledby="h-{{ section.id }}"><div class="wrap why-hero">
+  <div><h1 id="h-{{ section.id }}" class="ld" style="font-size:clamp(48px,7vw,104px);line-height:.98;letter-spacing:-.025em">{{ section.settings.heading | escape }}</h1>
+  {%- if section.settings.text != blank -%}<div class="ld" style="--d:.08s;margin-top:20px;font-size:20px;max-width:30em">{{ section.settings.text }}</div>{%- endif -%}</div>
+  {% if section.settings.image %}{{ section.settings.image | image_url: width: 900 | image_tag: widths: '600, 900, 1200', sizes: '(max-width:980px) 92vw, 560px', loading: 'eager' }}{% endif %}
+</div></section>
+{% schema %}
+{"name":"Headline with image","settings":[{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"image_picker","id":"image","label":"Image"}],"presets":[{"name":"Headline with image"}]}
+{% endschema %}

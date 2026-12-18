@@ -1,0 +1,7 @@
+<section class="sec" aria-labelledby="h-{{ section.id }}"><div class="wrap">
+  <h2 id="h-{{ section.id }}" class="rv" style="font-size:clamp(36px,4.6vw,64px);line-height:1.02;max-width:16em">{{ section.settings.heading | escape }}</h2>
+  {%- if section.settings.text != blank -%}<div class="rv" style="margin-top:24px;font-size:20px;max-width:34em">{{ section.settings.text }}</div>{%- endif -%}
+</div></section>
+{% schema %}
+{"name":"Statement","settings":[{"type":"textarea","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"}],"presets":[{"name":"Statement"}]}
+{% endschema %}

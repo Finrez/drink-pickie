@@ -1,0 +1,18 @@
+{%- assign pct = product.metafields.custom.review_percent.value -%}
+{%- assign cnt = product.metafields.custom.review_count.value -%}
+<section class="sec band" style="background:var(--paper-2)" aria-label="Reviews"><div class="wrap">
+  <div class="revq">
+    {%- if cnt and cnt > 0 -%}
+      <p class="big rv" aria-hidden="true"><span class="count" data-to="{{ pct }}">{{ pct }}</span>%</p>
+      <div class="rv"><h2 style="font-size:clamp(32px,4vw,56px);line-height:1">Five stars from {{ pct }}% of {{ cnt }} reviewers.</h2></div>
+    {%- else -%}
+      <p class="big rv" aria-hidden="true">New</p>
+      <div class="rv"><h2 style="font-size:clamp(32px,4vw,56px);line-height:1">Just launched. Be the first to review it.</h2></div>
+    {%- endif -%}
+  </div>
+  {%- comment -%} Review app widgets (e.g. Judge.me) can be added as app blocks below. {%- endcomment -%}
+  {%- for block in section.blocks -%}{%- if block.type == '@app' -%}<div style="margin-top:32px">{% render block %}</div>{%- endif -%}{%- endfor -%}
+</div></section>
+{% schema %}
+{"name":"Product reviews","blocks":[{"type":"@app"}]}
+{% endschema %}

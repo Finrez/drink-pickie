@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "bundle": "pickie-triple-threat",
+        "merch": "pickles-embroidered-hat"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

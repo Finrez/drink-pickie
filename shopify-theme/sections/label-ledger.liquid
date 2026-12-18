@@ -1,0 +1,51 @@
+<section class="sec label-sec" id="label" aria-labelledby="h-{{ section.id }}">
+  <div class="wrap">
+    <div class="label-head"><h2 id="h-{{ section.id }}" class="rv">{{ section.settings.heading | escape }}</h2><p class="rv" style="--d:.08s">{{ section.settings.text | escape }}</p></div>
+    <div class="ledger-wrap rv"><div class="ledger-scroll" tabindex="0" role="region" aria-label="Nutrition comparison table, scrolls sideways">
+      <table class="ledger"><caption class="vh">Nutrition per bottle for each flavor</caption>
+        <thead><tr><th scope="col">Per 12 oz bottle</th>{%- for b in section.blocks -%}<th scope="col" {{ b.shopify_attributes }}><span class="sw" style="background:{{ b.settings.color }}"></span>{{ b.settings.name | escape }}</th>{%- endfor -%}</tr></thead>
+        <tbody>
+{%- assign mx = 1 -%}{%- for b in section.blocks -%}{%- if b.settings.calories > mx -%}{%- assign mx = b.settings.calories -%}{%- endif -%}{%- endfor -%}
+<tr><th scope="row">Calories</th>{%- for b in section.blocks -%}{%- assign w = b.settings.calories | times: 1.0 | divided_by: mx -%}<td><span class="v">{{ b.settings.calories | default: 0 }}</span><span class="lbar" aria-hidden="true"><i style="--c:{{ b.settings.color }};--w:{{ w }};--d:{{ forloop.index0 | times: 0.08 }}s"></i></span></td>{%- endfor -%}</tr>
+{%- assign mx = 1 -%}{%- for b in section.blocks -%}{%- if b.settings.sugars > mx -%}{%- assign mx = b.settings.sugars -%}{%- endif -%}{%- endfor -%}
+<tr><th scope="row">Total sugars</th>{%- for b in section.blocks -%}{%- assign w = b.settings.sugars | times: 1.0 | divided_by: mx -%}<td><span class="v">{{ b.settings.sugars | default: 0 }} g</span><span class="lbar" aria-hidden="true"><i style="--c:{{ b.settings.color }};--w:{{ w }};--d:{{ forloop.index0 | times: 0.08 }}s"></i></span></td>{%- endfor -%}</tr>
+{%- assign mx = 1 -%}{%- for b in section.blocks -%}{%- if b.settings.sodium > mx -%}{%- assign mx = b.settings.sodium -%}{%- endif -%}{%- endfor -%}
+<tr><th scope="row">Sodium</th>{%- for b in section.blocks -%}{%- assign w = b.settings.sodium | times: 1.0 | divided_by: mx -%}<td><span class="v">{{ b.settings.sodium | default: 0 }} mg</span><span class="lbar" aria-hidden="true"><i style="--c:{{ b.settings.color }};--w:{{ w }};--d:{{ forloop.index0 | times: 0.08 }}s"></i></span></td>{%- endfor -%}</tr>
+{%- assign mx = 1 -%}{%- for b in section.blocks -%}{%- if b.settings.potassium > mx -%}{%- assign mx = b.settings.potassium -%}{%- endif -%}{%- endfor -%}
+<tr><th scope="row">Potassium</th>{%- for b in section.blocks -%}{%- assign w = b.settings.potassium | times: 1.0 | divided_by: mx -%}<td><span class="v">{{ b.settings.potassium | default: 0 }} mg</span><span class="lbar" aria-hidden="true"><i style="--c:{{ b.settings.color }};--w:{{ w }};--d:{{ forloop.index0 | times: 0.08 }}s"></i></span></td>{%- endfor -%}</tr>
+{%- assign mx = 1 -%}{%- for b in section.blocks -%}{%- if b.settings.magnesium > mx -%}{%- assign mx = b.settings.magnesium -%}{%- endif -%}{%- endfor -%}
+<tr><th scope="row">Magnesium</th>{%- for b in section.blocks -%}{%- assign w = b.settings.magnesium | times: 1.0 | divided_by: mx -%}<td><span class="v">{{ b.settings.magnesium | default: 0 }} mg</span><span class="lbar" aria-hidden="true"><i style="--c:{{ b.settings.color }};--w:{{ w }};--d:{{ forloop.index0 | times: 0.08 }}s"></i></span></td>{%- endfor -%}</tr>
+{%- assign mx = 1 -%}{%- for b in section.blocks -%}{%- if b.settings.chloride > mx -%}{%- assign mx = b.settings.chloride -%}{%- endif -%}{%- endfor -%}
+<tr><th scope="row">Chloride</th>{%- for b in section.blocks -%}{%- assign w = b.settings.chloride | times: 1.0 | divided_by: mx -%}<td><span class="v">{{ b.settings.chloride | default: 0 }} mg</span><span class="lbar" aria-hidden="true"><i style="--c:{{ b.settings.color }};--w:{{ w }};--d:{{ forloop.index0 | times: 0.08 }}s"></i></span></td>{%- endfor -%}</tr>
+{%- assign mx = 1 -%}{%- for b in section.blocks -%}{%- if b.settings.calcium > mx -%}{%- assign mx = b.settings.calcium -%}{%- endif -%}{%- endfor -%}
+<tr><th scope="row">Calcium</th>{%- for b in section.blocks -%}{%- assign w = b.settings.calcium | times: 1.0 | divided_by: mx -%}<td><span class="v">{{ b.settings.calcium | default: 0 }} mg</span><span class="lbar" aria-hidden="true"><i style="--c:{{ b.settings.color }};--w:{{ w }};--d:{{ forloop.index0 | times: 0.08 }}s"></i></span></td>{%- endfor -%}</tr>
+<tr class="total"><th scope="row">All five electrolytes</th>{%- for b in section.blocks -%}{%- assign t = b.settings.sodium | plus: b.settings.potassium | plus: b.settings.magnesium | plus: b.settings.chloride | plus: b.settings.calcium -%}<td><span class="v">{{ t | default: 0 }} mg</span></td>{%- endfor -%}</tr>
+        </tbody>
+      </table>
+    </div></div>
+    {%- if section.settings.show_ingredients -%}
+    <div class="ingr">{%- for b in section.blocks -%}<div class="rv"><h3>{{ b.settings.name | escape }}</h3><p>{{ b.settings.ingredients | escape }}</p></div>{%- endfor -%}</div>
+    {%- endif -%}
+    <p class="fine">{{ section.settings.footnote | escape }}</p>
+  </div>
+</section>
+{% schema %}
+{"name":"Label ledger","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"Real ingredients. Nothing to hide."},
+{"type":"textarea","id":"text","label":"Text","default":"Flavor is the feature; five essential electrolytes back it up. Here is every number from the bottle labels, side by side."},
+{"type":"checkbox","id":"show_ingredients","label":"Show ingredients","default":true},
+{"type":"text","id":"footnote","label":"Footnote","default":"Electrolyte totals add sodium, potassium, magnesium, chloride and calcium as printed on each label. Zero caffeine."}],
+"max_blocks":4,
+"blocks":[{"type":"flavor","name":"Flavor","settings":[
+{"type":"text","id":"name","label":"Name","default":"Dill Pickle"},
+{"type":"color","id":"color","label":"Color","default":"#D6F23B"},
+{"type":"number","id":"calories","label":"Calories","default":15},
+{"type":"number","id":"sugars","label":"Total sugars (g)","default":2},
+{"type":"number","id":"sodium","label":"Sodium (mg)","default":660},
+{"type":"number","id":"potassium","label":"Potassium (mg)","default":200},
+{"type":"number","id":"magnesium","label":"Magnesium (mg)","default":50},
+{"type":"number","id":"chloride","label":"Chloride (mg)","default":1300},
+{"type":"number","id":"calcium","label":"Calcium (mg)","default":20},
+{"type":"textarea","id":"ingredients","label":"Ingredients"}]}],
+"presets":[{"name":"Label ledger","blocks":[{"type":"flavor"}]}]}
+{% endschema %}

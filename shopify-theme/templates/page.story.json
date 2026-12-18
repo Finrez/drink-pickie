@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "hero": {
+      "type": "story-hero",
+      "settings": {}
+    },
+    "statement": {
+      "type": "statement",
+      "settings": {
+        "heading": "PiCKiE started with a weird habit that never went away: drinking pickle juice straight from the jar.",
+        "text": "<p>We believed pickle people deserved something better than harsh leftover brine or a gimmicky little shot, so we built a real drink from the ground up.</p>"
+      }
+    },
+    "chapters": {
+      "type": "chapters",
+      "blocks": {
+        "chapter_1": {
+          "type": "chapter",
+          "settings": {
+            "kicker": "The craving",
+            "title": "It started with the jar.",
+            "text": "One of our founders grew up loving that cold, salty sip. Not because it was trendy or a “hydration hack.” He simply loved the taste.",
+            "color": "#D6F23B"
+          }
+        },
+        "chapter_2": {
+          "type": "chapter",
+          "settings": {
+            "kicker": "The work",
+            "title": "500+ taste tests later.",
+            "text": "Led by our chemical engineer co-founder, we dialed in real cucumber, dill, vinegar, sea salt, spices and electrolytes until every sip felt crisp and balanced.",
+            "color": "#FFE45C"
+          }
+        },
+        "chapter_3": {
+          "type": "chapter",
+          "settings": {
+            "kicker": "The promise",
+            "title": "Still small. Still listening.",
+            "text": "Every bottle, every batch and every piece of feedback matters. We are building PiCKiE with the people who understand the pickle obsession best.",
+            "color": "#FF9248"
+          }
+        }
+      },
+      "block_order": [
+        "chapter_1",
+        "chapter_2",
+        "chapter_3"
+      ],
+      "settings": {}
+    },
+    "quote": {
+      "type": "quote-pick",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "statement",
+    "chapters",
+    "quote"
+  ]
+}

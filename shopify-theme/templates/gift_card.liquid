@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gift card · {{ shop.name }}</title>{{ 'pickie.css' | asset_url | stylesheet_tag }}{{ content_for_header }}</head>
+<body><main class="wrap ph"><h1>{{ gift_card.initial_value | money }} gift card</h1><p class="lede">Code: <b>{{ gift_card.code | format_code }}</b></p><p>Balance: {{ gift_card.balance | money }}</p><a class="btn" href="{{ shop.url }}">Shop {{ shop.name }}</a></main></body></html>

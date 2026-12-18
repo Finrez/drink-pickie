@@ -1,0 +1,16 @@
+<section class="strip-sec" id="moments" aria-labelledby="h-{{ section.id }}">
+  <div class="wrap strip-top">
+    <h2 id="h-{{ section.id }}" class="rv">{{ section.settings.heading | escape }}</h2>
+    <div class="film-ctl"><button type="button" class="prev" aria-label="Scroll photos back" aria-controls="film-{{ section.id }}">←</button><button type="button" class="next" aria-label="Scroll photos forward" aria-controls="film-{{ section.id }}">→</button></div>
+  </div>
+  <ul class="film" id="film-{{ section.id }}" tabindex="0" aria-label="Photos, scrolls sideways">
+    {%- for block in section.blocks -%}
+      <li class="rv" {{ block.shopify_attributes }}><figure><div class="ph">{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 | image_tag: widths: '400, 640, 900', sizes: '(max-width:560px) 72vw, 380px', loading: 'lazy' }}{% endif %}</div><figcaption>{{ block.settings.caption | escape }}</figcaption></figure></li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{"name":"Photo filmstrip","settings":[{"type":"text","id":"heading","label":"Heading","default":"Made for real life. Best served cold."}],
+"blocks":[{"type":"photo","name":"Photo","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"caption","label":"Caption"}]}],
+"presets":[{"name":"Photo filmstrip"}]}
+{% endschema %}

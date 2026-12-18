@@ -1,0 +1,4 @@
+{%- liquid
+  assign c = p.metafields.custom.flavor_color.value | default: fallback | default: settings.color_lime
+  echo c
+-%}

@@ -1,0 +1,14 @@
+<section class="ph wrap" aria-labelledby="h-{{ section.id }}"><h1 id="h-{{ section.id }}" class="ld">{{ section.settings.heading | default: blog.title | escape }}</h1>{% if section.settings.lede != blank %}<p class="lede ld" style="--d:.08s">{{ section.settings.lede | escape }}</p>{% endif %}</section>
+{%- paginate blog.articles by 20 -%}
+<section class="wrap" aria-label="Articles" style="padding-bottom:var(--sec)">
+  <ol class="jlist">
+    {%- for article in blog.articles -%}
+      <li class="rv"><a href="{{ article.url }}"><span class="n" aria-hidden="true">{{ paginate.current_offset | plus: forloop.index | prepend: '0' | slice: -2, 2 }}</span><div><h2>{{ article.title | escape }}</h2><p>{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p></div>{% if article.image %}{{ article.image | image_url: width: 320 | image_tag: alt: '', loading: 'lazy', width: 120, height: 90 }}{% endif %}</a></li>
+    {%- endfor -%}
+  </ol>
+  {%- if paginate.pages > 1 -%}<p style="margin-top:32px;display:flex;gap:24px">{% if paginate.previous %}<a class="link" href="{{ paginate.previous.url }}">← Newer</a>{% endif %}{% if paginate.next %}<a class="link" href="{{ paginate.next.url }}">Older →</a>{% endif %}</p>{%- endif -%}
+</section>
+{%- endpaginate -%}
+{% schema %}
+{"name":"Journal index","settings":[{"type":"text","id":"heading","label":"Heading","default":"The PiCKiE Journal."},{"type":"textarea","id":"lede","label":"Intro","default":"Straight answers about pickle juice, electrolytes, hydration and the sweet-salty drinks pickle people keep talking about."}]}
+{% endschema %}

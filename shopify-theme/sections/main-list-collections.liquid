@@ -1,0 +1,5 @@
+<section class="ph wrap" aria-labelledby="h-lc"><h1 id="h-lc">Collections</h1></section>
+<section class="wrap" style="padding-bottom:var(--sec)"><ol class="jlist">{%- for c in collections -%}<li><a href="{{ c.url }}"><span class="n" aria-hidden="true">{{ forloop.index }}</span><div><h2>{{ c.title | escape }}</h2></div></a></li>{%- endfor -%}</ol></section>
+{% schema %}
+{"name":"Collections list"}
+{% endschema %}

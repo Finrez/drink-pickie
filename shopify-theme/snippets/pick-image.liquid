@@ -1,0 +1,5 @@
+{%- if image != blank -%}
+{{ image | image_url: width: 800 | image_tag: widths: '400, 800', sizes: sizes, alt: alt, class: cls, loading: 'lazy' }}
+{%- else -%}
+<img class="{{ cls }}" src="{{ fallback | asset_url }}" srcset="{{ fallback | replace: '-800', '-400' | asset_url }} 400w, {{ fallback | asset_url }} 800w" sizes="{{ sizes }}" width="800" height="{{ h | default: 993 }}" alt="{{ alt | escape }}" loading="lazy">
+{%- endif -%}
