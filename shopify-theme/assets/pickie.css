@@ -608,6 +608,9 @@ html.jh-anim .jh-badge{transform:scale(0) rotate(-22deg)}
 .jh-band em{font-style:normal;color:var(--lime);margin:0 20px}
 html.jh-anim .jh-band span{opacity:0}
 
+/* never let width/height attributes distort an image */
+img{height:auto}
+
 /* ===== Shopify theme additions ===== */
 .cart{position:relative}
 .cart-count{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ink);color:var(--lime);font:700 12px/22px "DM Sans",sans-serif;text-align:center;border:2px solid var(--paper)}

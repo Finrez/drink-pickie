@@ -607,3 +607,6 @@ html.jh-anim .jh-badge{transform:scale(0) rotate(-22deg)}
 .jh-band span{display:inline-block;padding:16px 0;font:600 clamp(17px,1.6vw,22px)/1 Fredoka,sans-serif}
 .jh-band em{font-style:normal;color:var(--lime);margin:0 20px}
 html.jh-anim .jh-band span{opacity:0}
+
+/* never let width/height attributes distort an image */
+img{height:auto}
