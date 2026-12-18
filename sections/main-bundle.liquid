@@ -1,0 +1,29 @@
+{%- assign v0 = product.selected_or_first_available_variant -%}
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">Home</a></li>{% if settings.shop_collection != blank %}<li><a href="{{ settings.shop_collection.url }}">{{ settings.shop_collection.title | escape }}</a></li>{% endif %}<li aria-current="page">{{ product.title | escape }}</li></ol></nav>
+<section class="sec ink band" style="margin-top:24px" aria-labelledby="h-tt" id="buy">
+  <div class="wrap trio">
+    {% if product.featured_media %}{{ product.featured_media | image_url: width: 1200 | image_tag: widths: '700, 1200, 1536', sizes: '(max-width:980px) 92vw, 700px', loading: 'eager' }}{% endif %}
+    <div>
+      <h1 id="h-tt" style="color:var(--lime);font-size:clamp(48px,6vw,92px);line-height:.98">{{ product.title | escape }}</h1>
+      <div class="lede" style="margin-top:16px;font-size:20px">{{ product.description }}</div>
+      <p class="price" style="margin-top:24px;color:var(--paper)">{% if v0.compare_at_price > v0.price %}<s>{{ v0.compare_at_price | money }}</s> {% endif %}{{ v0.price | money }}{% if v0.compare_at_price > v0.price %} <span class="save">Save {{ v0.compare_at_price | minus: v0.price | times: 100 | divided_by: v0.compare_at_price }}%</span>{% endif %}</p>
+      {%- form 'product', product, data-ajax-cart: '' -%}
+        <input type="hidden" name="id" value="{{ v0.id }}">
+        <button class="btn" style="margin-top:24px" type="submit" name="add"{% unless v0.available %} disabled{% endunless %}>{% if v0.available %}{{ section.settings.button | escape }}{% else %}Sold out{% endif %} <span aria-hidden="true">→</span></button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="h-case-{{ section.id }}"><div class="wrap">
+  <h2 id="h-case-{{ section.id }}" class="rv" style="font-size:clamp(40px,5vw,72px);line-height:1;margin-bottom:40px">{{ section.settings.case_heading | escape }}</h2>
+  <div class="case-wrap" tabindex="0" role="region" aria-label="What’s in the case"><ul class="case">
+    {%- for block in section.blocks -%}{%- assign p = block.settings.product -%}
+      <li style="--c:{% render 'flavor-color', p: p, fallback: '#ffffff' %}" {{ block.shopify_attributes }}>{% assign im = block.settings.image | default: p.featured_image %}{% if im %}{{ im | image_url: width: 680 | image_tag: widths: '400, 680', sizes: '(max-width:980px) 80vw, 380px', loading: 'lazy' }}{% endif %}
+        <div class="tx"><span class="nick">{{ block.settings.nickname | escape }}</span><h3>{{ p.title | default: block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p><p style="margin-top:8px;font-weight:700">{{ block.settings.count }} bottles</p></div></li>
+    {%- endfor -%}
+  </ul></div>
+</div></section>
+{% schema %}
+{"name":"Bundle","settings":[{"type":"text","id":"button","label":"Button","default":"Add the 18-pack to cart"},{"type":"text","id":"case_heading","label":"Case heading","default":"Find your favorite."}],
+"blocks":[{"type":"item","name":"Case item","settings":[{"type":"product","id":"product","label":"Product"},{"type":"text","id":"title","label":"Title (if no product)"},{"type":"text","id":"nickname","label":"Nickname","default":"The OG"},{"type":"textarea","id":"text","label":"Text"},{"type":"number","id":"count","label":"Bottles","default":6},{"type":"image_picker","id":"image","label":"Image override"}]}]}
+{% endschema %}

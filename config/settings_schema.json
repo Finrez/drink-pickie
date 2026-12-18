@@ -1,0 +1,112 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "PiCKiE",
+    "theme_version": "1.0.0",
+    "theme_author": "Finrez",
+    "theme_documentation_url": "https://github.com/Finrez/drink-pickie",
+    "theme_support_url": "https://finrez.xyz"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink",
+        "default": "#15230C"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Paper",
+        "default": "#FCFCF0"
+      },
+      {
+        "type": "color",
+        "id": "color_lime",
+        "label": "Lime (Dill)",
+        "default": "#D6F23B"
+      },
+      {
+        "type": "color",
+        "id": "color_lemon",
+        "label": "Lemon",
+        "default": "#FFE45C"
+      },
+      {
+        "type": "color",
+        "id": "color_mango",
+        "label": "Mango",
+        "default": "#FF9248"
+      }
+    ]
+  },
+  {
+    "name": "Store",
+    "settings": [
+      {
+        "type": "collection",
+        "id": "shop_collection",
+        "label": "Main shop collection"
+      },
+      {
+        "type": "page",
+        "id": "faq_page",
+        "label": "FAQ page"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_cents",
+        "label": "Free shipping threshold (in cents)",
+        "default": 4500
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Contact email",
+        "default": "info@drinkpickie.com"
+      }
+    ]
+  },
+  {
+    "name": "Social & sharing",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Default share image"
+      },
+      {
+        "type": "text",
+        "id": "share_video_url",
+        "label": "Homepage share video URL (MP4)"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

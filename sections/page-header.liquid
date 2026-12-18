@@ -1,0 +1,7 @@
+<section class="ph wrap" aria-labelledby="h-{{ section.id }}">
+  <h1 id="h-{{ section.id }}" class="ld">{{ section.settings.heading | default: page.title | default: collection.title | default: blog.title | escape }}</h1>
+  {%- if section.settings.lede != blank -%}<div class="lede ld" style="--d:.08s">{{ section.settings.lede }}</div>{%- endif -%}
+</section>
+{% schema %}
+{"name":"Page header","settings":[{"type":"text","id":"heading","label":"Heading (leave blank for the page title)"},{"type":"richtext","id":"lede","label":"Intro"}],"presets":[{"name":"Page header"}]}
+{% endschema %}

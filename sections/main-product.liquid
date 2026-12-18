@@ -1,0 +1,63 @@
+{%- liquid
+  assign v0 = product.selected_or_first_available_variant
+  capture flavor
+    render 'flavor-color', p: product, fallback: settings.color_lime
+  endcapture
+-%}
+<div class="pdp" style="--flavor:{{ flavor | strip }}">
+  <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">Home</a></li>{% if collection %}<li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>{% elsif settings.shop_collection != blank %}<li><a href="{{ settings.shop_collection.url }}">{{ settings.shop_collection.title | escape }}</a></li>{% endif %}<li aria-current="page">{{ product.title | escape }}</li></ol></nav>
+  <section class="wrap pdp-grid" aria-labelledby="h-p">
+    <div class="gal">
+      <div class="main">{% if product.featured_media %}{{ product.featured_media | image_url: width: 900 | image_tag: widths: '600, 900, 1200', sizes: '(max-width:980px) 92vw, 640px', loading: 'eager', data-main: true }}{% endif %}</div>
+      {%- if product.media.size > 1 -%}
+      <ul class="thumbs" aria-label="Product photos">
+        {%- for m in product.media -%}{%- if m.media_type == 'image' -%}
+          <li><button type="button" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Show photo {{ forloop.index }}: {{ m.alt | escape }}" data-src="{{ m | image_url: width: 900 }}" data-srcset="{{ m | image_url: width: 600 }} 600w, {{ m | image_url: width: 900 }} 900w, {{ m | image_url: width: 1200 }} 1200w" data-alt="{{ m.alt | escape }}">{{ m | image_url: width: 200 | image_tag: alt: '', loading: 'lazy', width: 84, height: 84 }}</button></li>
+        {%- endif -%}{%- endfor -%}
+      </ul>
+      {%- endif -%}
+    </div>
+    <div class="buy" id="buy">
+      {%- if product.tags contains 'new' -%}<span class="newtag">Just launched</span>{%- endif -%}
+      <h1 id="h-p">{{ product.title | escape }}</h1>
+      {%- if product.metafields.custom.personality != blank -%}<p class="who">{{ product.metafields.custom.personality }}</p>{%- endif -%}
+      <div class="desc">{{ product.description }}</div>
+      {%- assign hl = product.metafields.custom.highlights.value -%}
+      {%- if hl -%}<ul class="hl" aria-label="Highlights">{% for h in hl %}<li class="tag">{{ h | escape }}</li>{% endfor %}</ul>{%- endif -%}
+      {%- form 'product', product, id: 'buyform', class: 'ticket', data-ajax-cart: '' -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ v0.id }}">
+        {%- else -%}
+        <fieldset><legend>{{ product.options.first | escape }}</legend><div class="opts">
+          {%- for v in product.variants -%}
+            {%- assign n = v.title | split: ' ' | first | plus: 0 -%}{%- if n == 0 -%}{%- assign n = 1 -%}{%- endif -%}
+            <div class="opt"><input type="radio" name="id" id="v-{{ v.id }}" value="{{ v.id }}" data-price="{{ v.price | money }}" data-title="{{ v.title | escape }}"{% if v.id == v0.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+              <label for="v-{{ v.id }}">{{ v.title | escape }}<small>{% if v.available %}{% if n > 1 %}{{ v.price | divided_by: n | money }} each{% else %}{{ v.price | money }}{% endif %}{% if v.price >= settings.free_shipping_cents %} · ships free{% endif %}{% else %}Sold out{% endif %}</small></label></div>
+          {%- endfor -%}
+        </div></fieldset>
+        {%- endif -%}
+        {%- if product.selling_plan_groups.size > 0 -%}
+        <fieldset><legend>How to buy</legend><div class="opts">
+          {%- unless product.requires_selling_plan -%}<div class="opt"><input type="radio" name="selling_plan" id="sp-none" value="" checked><label for="sp-none">One-time purchase<small>One delivery</small></label></div>{%- endunless -%}
+          {%- for g in product.selling_plan_groups -%}{%- for sp in g.selling_plans -%}
+            <div class="opt"><input type="radio" name="selling_plan" id="sp-{{ sp.id }}" value="{{ sp.id }}"{% if product.requires_selling_plan and forloop.first %} checked{% endif %}><label for="sp-{{ sp.id }}">{{ sp.name | escape }}<small>{{ g.name | escape }}</small></label></div>
+          {%- endfor -%}{%- endfor -%}
+        </div></fieldset>
+        {%- endif -%}
+        <div class="sum">
+          <div><span class="p" id="price" aria-live="polite">{{ v0.price | money }}</span><br><span class="meta" id="meta">{{ v0.title | escape }}</span></div>
+          <button class="btn" type="submit" name="add"{% unless v0.available %} disabled{% endunless %}>{% if v0.available %}Add to cart{% else %}Sold out{% endif %} <span aria-hidden="true">→</span></button>
+        </div>
+      {%- endform -%}
+      <p class="note">{{ section.settings.note | escape }}</p>
+    </div>
+  </section>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":{{ product.title | json }},"description":{{ product.description | strip_html | json }},"brand":{"@type":"Brand","name":{{ product.vendor | json }}},
+"image":[{% for m in product.media limit: 4 %}{{ m | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"offers":[{% for v in product.variants %}{"@type":"Offer","sku":{{ v.sku | json }},"name":{{ v.title | json }},"price":{{ v.price | divided_by: 100.0 | json }},"priceCurrency":{{ cart.currency.iso_code | json }},"availability":"https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}","url":{{ request.origin | append: v.url | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+{% schema %}
+{"name":"Product","settings":[{"type":"text","id":"note","label":"Note under the form","default":"Free shipping on orders $45 and up."}]}
+{% endschema %}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>{{ page_title }}{% if current_page != 1 %} – Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+  {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta name="theme-color" content="{{ settings.color_paper }}">
+  {%- if settings.favicon != blank %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">{% else %}<link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">{% endif %}
+  {% render 'meta-tags' %}
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,500&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:{{ settings.color_ink }};--paper:{{ settings.color_paper }};--lime:{{ settings.color_lime }};--lemon:{{ settings.color_lemon }};--mango:{{ settings.color_mango }}}
+  </style>
+  {{ 'pickie.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name }}">
+  {% render 'logo-sprite' %}
+  <a class="skip" href="#main">Skip to content</a>
+  {% sections 'header-group' %}
+  <main id="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  {% render 'tabbar' %}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<section class="sec story" id="story" aria-labelledby="h-{{ section.id }}">
+  <div class="wrap">
+    <p class="big500 rv" aria-hidden="true"><span class="count" data-to="{{ section.settings.number }}">{{ section.settings.number }}</span><small>{{ section.settings.suffix }}</small></p>
+    <h2 id="h-{{ section.id }}" class="rv" style="--d:.08s">{{ section.settings.heading | escape }}</h2>
+    <ol class="beats">{%- for block in section.blocks -%}<li class="rv" style="--d:.{{ forloop.index0 | times: 8 }}s" {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></li>{%- endfor -%}</ol>
+    {%- if section.settings.quote != blank -%}<blockquote class="pullq rv">“{{ section.settings.quote | escape }}”<cite>{{ section.settings.cite | escape }}</cite></blockquote>{%- endif -%}
+  </div>
+  <div class="pick pop">{% render 'pick-image', image: section.settings.image, fallback: 'pick-peek-800.webp', h: 641, sizes: '(max-width:980px) 240px, 360px', alt: 'Pick, the PiCKiE pickle, holding up a bottle and throwing a peace sign', cls: 'pick-img' %}</div>
+</section>
+{% schema %}
+{"name":"Story with big number","settings":[
+{"type":"number","id":"number","label":"Big number","default":500},{"type":"text","id":"suffix","label":"Suffix","default":"+"},
+{"type":"text","id":"heading","label":"Heading","default":"500+ taste tests. One crisp idea: the pickle drink we always wished existed."},
+{"type":"text","id":"quote","label":"Quote","default":"We made the pickle drink we always wished existed."},
+{"type":"text","id":"cite","label":"Quote caption","default":"It’s okay to be PiCKiE."},
+{"type":"image_picker","id":"image","label":"Mascot image (waist-up)"}],
+"blocks":[{"type":"beat","name":"Beat","settings":[{"type":"text","id":"title","label":"Title"},{"type":"textarea","id":"text","label":"Text"}]}],
+"presets":[{"name":"Story with big number"}]}
+{% endschema %}

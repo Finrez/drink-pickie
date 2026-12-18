@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-bundle",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "product": "pickle-juice-original-dill",
+            "nickname": "The OG",
+            "text": "Crisp cucumber and fresh dill with the salty tang of a cold pickle spear.",
+            "count": 6
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "product": "pickie-pickle-lemonade",
+            "nickname": "The Twist",
+            "text": "Real lemon juice brightens the brine for a sweet, tart sip.",
+            "count": 6
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "product": "spicy-mango-pickle",
+            "nickname": "The New Kid",
+            "text": "Ripe mango and fresh dill with a warm cayenne finish.",
+            "count": 6
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What comes in the 18-pack?",
+            "answer": "<p>Six bottles each of Dill Pickle, Pickle Lemonade and Spicy Mango. Each bottle is 12 oz.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "What do the flavors taste like?",
+            "answer": "<p>Dill Pickle is crisp and savory. Pickle Lemonade is sweet and tart. Spicy Mango pairs ripe mango with a cayenne finish.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I order one flavor on its own?",
+            "answer": "<p>Yes. Every flavor is also sold on its own at regular pricing.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ],
+      "settings": {
+        "heading": "Bundle questions."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {}
+    },
+    "quick": {
+      "type": "quick-answers",
+      "blocks": {
+        "answer_1": {
+          "type": "answer",
+          "settings": {
+            "question": "Is pickle juice good for hydration?",
+            "text": "Pickle juice is known for its salty, tangy flavor.",
+            "link": "/blogs/news#pickle-juice-hydration"
+          }
+        },
+        "answer_2": {
+          "type": "answer",
+          "settings": {
+            "question": "Pickle juice vs. sports drinks",
+            "text": "The best hydration drink is the one you will actually reach for.",
+            "link": "/blogs/news#pickle-juice-vs-sports-drinks"
+          }
+        },
+        "answer_3": {
+          "type": "answer",
+          "settings": {
+            "question": "When should you drink pickle juice?",
+            "text": "There is no single official pickle-juice moment.",
+            "link": "/blogs/news#when-to-drink-pickle-juice"
+          }
+        }
+      },
+      "block_order": [
+        "answer_1",
+        "answer_2",
+        "answer_3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "quick"
+  ]
+}

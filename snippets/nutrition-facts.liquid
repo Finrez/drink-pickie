@@ -1,0 +1,16 @@
+{%- assign nf = product.metafields.custom.nutrition_facts.value -%}
+{%- if nf -%}
+<div class="nf rv" role="group" aria-label="Nutrition Facts for {{ product.title | escape }}">
+  <p class="nft">Nutrition Facts</p>
+  <div class="srv"><span>1 serving per container</span></div>
+  <div class="srv" style="border-bottom-width:10px"><span>Serving size</span><span>{{ nf.serving | default: '12 oz (340g)' }}</span></div>
+  <div class="cal"><small>Calories</small><span>{{ nf.calories }}</span></div>
+  <div class="dv">% Daily Value*</div>
+  <dl>
+    {%- for r in nf.rows -%}
+      <div class="r{% if r.indent %} ind{% endif %}{% if r.name == 'Protein' %} thick{% endif %}"><dt>{% if r.bold %}<b>{{ r.name }}</b>{% else %}{{ r.name }}{% endif %} {{ r.amount }}</dt><dd>{{ r.dv }}</dd></div>
+    {%- endfor -%}
+  </dl>
+  <p class="fn">* The % Daily Value tells you how much a nutrient in a serving contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p>
+</div>
+{%- endif -%}

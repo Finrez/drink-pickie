@@ -1,0 +1,9 @@
+<section class="wrap" aria-label="{{ section.settings.label | escape }}" style="padding-bottom:var(--sec)"><ul class="ways">
+  {%- for block in section.blocks -%}<li class="way rv" {{ block.shopify_attributes }}>{% if block.settings.image %}{{ block.settings.image | image_url: width: 700 | image_tag: widths: '450, 700, 1000', sizes: '(max-width:980px) 92vw, 520px', alt: '', loading: 'lazy' }}{% endif %}
+    <h2>{{ block.settings.name | escape }}</h2><p class="q">“{{ block.settings.quote | escape }}”</p><p>{{ block.settings.text | escape }}</p>
+    {%- assign tags = block.settings.tags | split: ',' -%}<div class="tags">{% for t in tags %}<span class="tag">{{ t | strip | escape }}</span>{% endfor %}</div></li>{%- endfor -%}
+</ul></section>
+{% schema %}
+{"name":"Photo collage cards","settings":[{"type":"text","id":"label","label":"Accessible label","default":"Ways to drink PiCKiE"}],
+"blocks":[{"type":"way","name":"Card","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"name","label":"Name"},{"type":"text","id":"quote","label":"Quote"},{"type":"textarea","id":"text","label":"Text"},{"type":"text","id":"tags","label":"Tags (comma separated)"}]}],"presets":[{"name":"Photo collage cards"}]}
+{% endschema %}

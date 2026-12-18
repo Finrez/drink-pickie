@@ -1,0 +1,25 @@
+<section class="sec dark sipper" id="sipper" aria-labelledby="h-{{ section.id }}">
+  <div class="wrap">
+    <h2 id="h-{{ section.id }}" class="rv">{{ section.settings.heading | newline_to_br }}</h2>
+    <p class="lede rv" style="--d:.08s">{{ section.settings.lede | escape }}</p>
+    <div class="ruler rv" role="img" aria-label="A gauge filling to {{ section.settings.ounces }} ounces">
+      <div class="track"><div class="fill"></div><span class="oz" aria-hidden="true"><span class="count" data-to="{{ section.settings.ounces }}">{{ section.settings.ounces }}</span> oz</span></div>
+      <div class="ticks" aria-hidden="true" style="grid-template-columns:repeat({{ section.settings.ounces }},1fr)">{% for i in (1..section.settings.ounces) %}<span>{% if forloop.last %}{{ section.settings.end_label | escape }}{% else %}{{ i }}{% endif %}</span>{% endfor %}</div>
+    </div>
+    <ul class="sip-notes">
+      {%- for block in section.blocks -%}<li class="rv" style="--d:.{{ forloop.index0 | times: 8 }}s" {{ block.shopify_attributes }}><b>{{ block.settings.title | escape }}</b><span>{{ block.settings.text | escape }}</span></li>{%- endfor -%}
+    </ul>
+    {%- assign moments = section.settings.moments | split: ',' -%}
+    {%- if moments.size > 0 -%}<ul class="moments rv" aria-label="When people drink it">{% for m in moments %}<li>{{ m | strip | escape }}</li>{% endfor %}</ul>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Not a shot ruler","settings":[
+{"type":"textarea","id":"heading","label":"Heading","default":"Not a shot.\nA sipper."},
+{"type":"textarea","id":"lede","label":"Text","default":"Jar brine is made to preserve pickles. PiCKiE is made to drink: a cold, full-size bottle with real ingredients and all five essential electrolytes."},
+{"type":"range","id":"ounces","label":"Ounces","min":4,"max":24,"step":1,"default":12},
+{"type":"text","id":"end_label","label":"Last tick label","default":"12 oz. Full stop."},
+{"type":"text","id":"moments","label":"Moments (comma separated)","default":"Golf days, Hot workouts, Beach days, After the sauna, With lunch, Whenever you want a pickle"}],
+"blocks":[{"type":"note","name":"Note","settings":[{"type":"text","id":"title","label":"Title"},{"type":"textarea","id":"text","label":"Text"}]}],
+"presets":[{"name":"Not a shot ruler"}]}
+{% endschema %}

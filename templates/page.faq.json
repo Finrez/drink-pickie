@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "heading": "You ask, we answer.",
+        "lede": "<p>Everything people want to know before their first sip, and after.</p>"
+      }
+    },
+    "g1": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What is PiCKiE made of?",
+            "answer": "<p>Real ingredients and a five-electrolyte blend. Every bottle lists the full ingredients on its product page.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can’t I just drink pickle juice from the jar?",
+            "answer": "<p>Of course, but PiCKiE is pickle juice made for drinking. Jarred pickle juice is usually designed to preserve pickles, not hydrate you.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What size does PiCKiE come in?",
+            "answer": "<p>A 12 oz bottle. It’s not a “pickle juice shot,” because great taste deserves more than just a sip.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How much sugar and caffeine is in each flavor?",
+            "answer": "<p>Zero caffeine in every flavor. Dill Pickle: 2g sugar, 15 calories. Spicy Mango: 9g sugar, 40 calories. Pickle Lemonade: 16g sugar, 70 calories.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "heading": "The drink",
+        "anchor": "the-drink",
+        "tight": true
+      }
+    },
+    "g2": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is PiCKiE vegan and gluten-free?",
+            "answer": "<p>Based on the ingredients it contains no dairy, gluten or animal products. It is not currently certified for these claims.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Does PiCKiE contain any major allergens?",
+            "answer": "<p>PiCKiE is made in a facility that does not process any of the major allergens, including milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans or sesame.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you use apple cider vinegar?",
+            "answer": "<p>We use all-natural distilled white vinegar.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is the packaging recyclable?",
+            "answer": "<p>Yes. The bottle, cap and label are designed to be recycled together.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "heading": "Ingredients & diet",
+        "anchor": "ingredients",
+        "tight": true
+      }
+    },
+    "g3": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Yes, on orders of $45 and up.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How does Subscribe & save work?",
+            "answer": "<p>Subscribers save 13% on every order and can pause or cancel anytime.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2"
+      ],
+      "settings": {
+        "heading": "Orders",
+        "anchor": "orders",
+        "tight": true
+      }
+    },
+    "contact": {
+      "type": "contact-band",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "g1",
+    "g2",
+    "g3",
+    "contact"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "hero": {
+      "type": "image-hero",
+      "settings": {
+        "heading": "Pickle flavor. Real hydration. Made to sip.",
+        "text": "<p>PiCKiE turns bold pickle flavor into a full-size, ready-to-drink beverage with real ingredients and all five essential electrolytes.</p>"
+      }
+    },
+    "compare": {
+      "type": "compare",
+      "settings": {
+        "heading": "Not leftover brine. A drink built from the start.",
+        "left_points": "Designed to preserve pickles\nWhatever is left in the jar after the pickles are gone\nNo added electrolytes you can count on\nA shot you get over with",
+        "right_points": "Designed to taste great cold and fit into real life\nReal cucumber, fresh dill and spices, not pickle-flavored syrups\nSodium, potassium, magnesium, chloride and calcium, with exact amounts on the label\nA full-size 12 oz sipper"
+      }
+    },
+    "label": {
+      "type": "label-ledger",
+      "blocks": {
+        "flavor_1": {
+          "type": "flavor",
+          "settings": {
+            "name": "Dill Pickle",
+            "color": "#D6F23B",
+            "calories": 15,
+            "sugars": 2,
+            "sodium": 660,
+            "potassium": 200,
+            "magnesium": 50,
+            "chloride": 1300,
+            "calcium": 20,
+            "ingredients": "Water, distilled white vinegar, cucumber, organic cane sugar, sea salt, electrolyte blend, fresh dill, spices, dried garlic."
+          }
+        },
+        "flavor_2": {
+          "type": "flavor",
+          "settings": {
+            "name": "Pickle Lemonade",
+            "color": "#FFE45C",
+            "calories": 70,
+            "sugars": 16,
+            "sodium": 570,
+            "potassium": 200,
+            "magnesium": 50,
+            "chloride": 1190,
+            "calcium": 20,
+            "ingredients": "Water, lemon juice, distilled white vinegar, cucumber, organic cane sugar, sea salt, electrolyte blend, fresh dill, spices."
+          }
+        },
+        "flavor_3": {
+          "type": "flavor",
+          "settings": {
+            "name": "Spicy Mango",
+            "color": "#FF9248",
+            "calories": 40,
+            "sugars": 9,
+            "sodium": 580,
+            "potassium": 250,
+            "magnesium": 55,
+            "chloride": 1190,
+            "calcium": 20,
+            "ingredients": "Water, mango puree, distilled white vinegar, cucumber, organic cane sugar, fresh dill, sea salt, electrolyte blend, spices, cayenne pepper."
+          }
+        }
+      },
+      "block_order": [
+        "flavor_1",
+        "flavor_2",
+        "flavor_3"
+      ],
+      "settings": {
+        "heading": "Every number, side by side.",
+        "show_ingredients": false
+      }
+    },
+    "points": {
+      "type": "three-points",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Real ingredients",
+            "text": "Real cucumber, fresh dill and spices create bold flavor without hiding behind pickle-flavored syrups."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "All five electrolytes",
+            "text": "Every bottle includes sodium, potassium, magnesium, chloride and calcium, with exact amounts on the nutrition label."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "A full-size sipper",
+            "text": "A cold, refreshing 12 oz beverage, not a tiny shot you have to get over with."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "heading": "Where it fits.",
+        "button_label": "Shop PiCKiE"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "compare",
+    "label",
+    "points"
+  ]
+}

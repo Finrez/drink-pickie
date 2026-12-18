@@ -1,0 +1,47 @@
+{%- liquid
+  assign flavors = collection.products
+-%}
+<section class="ph wrap" aria-labelledby="h-{{ section.id }}"><h1 id="h-{{ section.id }}" class="ld">{{ section.settings.heading | default: collection.title | escape }}</h1>{% if section.settings.lede != blank %}<p class="lede ld" style="--d:.08s">{{ section.settings.lede | escape }}</p>{% endif %}</section>
+<section class="wrap" aria-label="Products" style="padding-bottom:var(--sec)">
+  <div class="fridge-row">
+    {%- for p in flavors -%}
+      {%- if section.settings.exclude_tag != blank and p.tags contains section.settings.exclude_tag -%}{%- continue -%}{%- endif -%}
+      <a class="shelf rv" style="--c:{% render 'flavor-color', p: p, fallback: '#ffffff' %};--d:.{{ forloop.index0 | times: 8 }}s" href="{{ p.url }}">
+        <div class="im">{% if p.featured_image %}{{ p.featured_image | image_url: width: 700 | image_tag: widths: '400, 700', sizes: '(max-width:980px) 78vw, 380px', loading: 'lazy' }}{% endif %}</div>
+        <div class="tx">
+          {%- if p.tags contains 'new' -%}<span class="newtag" style="justify-self:start;margin:0">Just launched</span>{%- endif -%}
+          <h2>{{ p.title | escape }}</h2>
+          {%- if p.metafields.custom.personality != blank -%}<p class="who">{{ p.metafields.custom.personality }}</p>{%- endif -%}
+          <p class="meta">{% if p.metafields.custom.nutrition_facts.value.calories %}{{ p.metafields.custom.nutrition_facts.value.calories }} calories · 12 oz · {% endif %}{% if p.price_varies %}from {% endif %}{{ p.price_min | money }}</p>
+          <span class="go"><span>See {{ p.title | escape }}</span><span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{%- assign bp = section.settings.bundle -%}
+{%- if bp -%}
+<section class="sec ink band" aria-labelledby="h-b-{{ section.id }}"><div class="wrap trio">
+  {% if bp.featured_image %}{{ bp.featured_image | image_url: width: 1200 | image_tag: widths: '700, 1200', sizes: '(max-width:980px) 92vw, 700px', loading: 'lazy' }}{% endif %}
+  <div><h2 id="h-b-{{ section.id }}" class="rv">{{ section.settings.bundle_heading | escape }}</h2><p class="lede rv" style="margin-top:16px;font-size:19px">{{ bp.description | strip_html | truncatewords: 24 }}</p>
+  <p class="price rv" style="margin-top:20px;color:var(--paper)">{% if bp.compare_at_price > bp.price %}<s>{{ bp.compare_at_price | money }}</s> {% endif %}{{ bp.price | money }}</p>
+  <a class="btn" style="margin-top:24px" href="{{ bp.url }}">See the {{ bp.title | escape }} <span aria-hidden="true">→</span></a></div>
+</div></section>
+{%- endif -%}
+{%- assign mp = section.settings.merch -%}
+{%- if mp -%}
+<section class="sec" aria-labelledby="h-m-{{ section.id }}"><div class="wrap merch">
+  {% if mp.featured_image %}{{ mp.featured_image | image_url: width: 700 | image_tag: widths: '400, 700', sizes: '(max-width:980px) 80vw, 400px', loading: 'lazy' }}{% endif %}
+  <div><h2 id="h-m-{{ section.id }}" class="rv">{{ section.settings.merch_heading | escape }}</h2><p class="rv" style="margin-top:12px;font-size:19px">{{ mp.title | escape }}. <b>{{ mp.price | money }}</b></p><a class="btn ghost" style="margin-top:24px" href="{{ mp.url }}">Shop it <span aria-hidden="true">→</span></a></div>
+</div></section>
+{%- endif -%}
+{% schema %}
+{"name":"Collection shelves","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"Stock your fridge."},
+{"type":"textarea","id":"lede","label":"Intro","default":"Three flavors, three personalities. Every bottle is a full 12 oz with all five electrolytes. Free shipping on orders $45 and up; subscribers save 13% on every order."},
+{"type":"text","id":"exclude_tag","label":"Hide products with this tag from the shelves","default":"bundle"},
+{"type":"product","id":"bundle","label":"Bundle band product"},
+{"type":"text","id":"bundle_heading","label":"Bundle heading","default":"Can’t pick? Try all three."},
+{"type":"product","id":"merch","label":"Merch product"},
+{"type":"text","id":"merch_heading","label":"Merch heading","default":"Wear the pickle."}]}
+{% endschema %}

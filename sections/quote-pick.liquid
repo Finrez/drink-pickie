@@ -1,0 +1,7 @@
+<section class="sec" style="background:var(--lime);border-top:var(--line);overflow:clip" aria-label="Quote"><div class="wrap storypick">
+  <blockquote class="rv">“{{ section.settings.quote | escape }}”<cite>{{ section.settings.cite | escape }}</cite>{% if section.settings.button_label != blank %}<a class="btn ghost" style="margin-top:28px" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a>{% endif %}</blockquote>
+  {% render 'pick-image', image: section.settings.image, fallback: 'pick-peek-800.webp', h: 641, sizes: '(max-width:980px) 300px, 380px', alt: 'Pick, the PiCKiE pickle, holding up a bottle and throwing a peace sign', cls: 'pop' %}
+</div></section>
+{% schema %}
+{"name":"Quote with mascot","settings":[{"type":"text","id":"quote","label":"Quote","default":"We made the pickle drink we always wished existed."},{"type":"text","id":"cite","label":"Caption","default":"It’s okay to be PiCKiE."},{"type":"text","id":"button_label","label":"Button","default":"Shop PiCKiE"},{"type":"url","id":"button_link","label":"Button link"},{"type":"image_picker","id":"image","label":"Mascot image"}],"presets":[{"name":"Quote with mascot"}]}
+{% endschema %}

@@ -1,0 +1,49 @@
+<section class="sec shop" id="shop" aria-labelledby="h-{{ section.id }}">
+  <div class="wrap shop-grid">
+    <div class="fridge pop"><div class="rh-stage">{% render 'pick-image', image: section.settings.image, fallback: 'pick-800.webp', h: 993, sizes: '(max-width:980px) 80vw, 420px', alt: 'Pick, the PiCKiE pickle, holding a bottle and throwing a peace sign', cls: 'pick-img' %}</div></div>
+    <div>
+      <h2 id="h-{{ section.id }}" class="rv">{{ section.settings.heading | escape }}</h2>
+      <p class="lede rv" style="--d:.06s">{{ section.settings.lede | escape }}</p>
+      {%- assign first = section.blocks.first.settings.product -%}
+      <form class="ticket rv" style="--d:.1s" id="builder" method="post" action="{{ routes.cart_add_url }}" data-ajax-cart>
+        <input type="hidden" name="id" value="{{ first.selected_or_first_available_variant.id }}" data-builder-id>
+        <input type="hidden" name="quantity" value="1">
+        <fieldset><legend>Flavor</legend><div class="opts">
+          {%- for block in section.blocks -%}{%- assign p = block.settings.product -%}{%- if p -%}
+            <div class="opt" {{ block.shopify_attributes }}><input type="radio" name="fl" id="fl-{{ block.id }}" value="{{ p.handle }}"{% if forloop.first %} checked{% endif %}
+              data-title="{{ p.title | escape }}" data-url="{{ p.url }}" data-variants='{% for v in p.variants %}{"t":{{ v.title | json }},"id":{{ v.id }},"p":{{ v.price | money | json }},"a":{{ v.available }}}{% unless forloop.last %},{% endunless %}{% endfor %}'>
+              <label for="fl-{{ block.id }}">{{ p.title | escape }}</label></div>
+          {%- endif -%}{%- endfor -%}
+        </div></fieldset>
+        <fieldset><legend>Case size</legend><div class="opts">
+          {%- for v in first.variants -%}
+            {%- assign n = v.title | split: ' ' | first | plus: 0 -%}{%- if n == 0 -%}{%- assign n = 1 -%}{%- endif -%}
+            <div class="opt"><input type="radio" name="pk" id="pk-{{ section.id }}-{{ forloop.index }}" value="{{ forloop.index0 }}"{% if forloop.first %} checked{% endif %}><label for="pk-{{ section.id }}-{{ forloop.index }}">{{ v.title | escape }}<small>{{ v.price | divided_by: n | money }} each{% if v.price >= settings.free_shipping_cents %} · ships free{% endif %}</small></label></div>
+          {%- endfor -%}
+        </div></fieldset>
+        <div class="sum">
+          <div><span class="p" id="price" aria-live="polite">{{ first.selected_or_first_available_variant.price | money }}</span><br><span class="meta" id="meta">{{ first.selected_or_first_available_variant.title }} · {{ first.title }}</span></div>
+          <button class="btn" type="submit" id="go">Add to cart <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      {%- assign bp = section.settings.bundle -%}
+      {%- if bp -%}
+      <div class="bundle rv">
+        <div><b>{{ section.settings.bundle_heading | escape }}</b><br>{{ bp.title | escape }} · {% if bp.compare_at_price > bp.price %}<s>{{ bp.compare_at_price | money }}</s> {% endif %}{{ bp.price | money }}</div>
+        <a class="link" href="{{ bp.url }}">Get the {{ bp.title | escape }} →</a>
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Pack builder","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"Stock your fridge."},
+{"type":"textarea","id":"lede","label":"Text","default":"Pick a flavor and a case size. Bigger cases cost less per bottle, and subscribers save 13% on every order."},
+{"type":"image_picker","id":"image","label":"Mascot image"},
+{"type":"product","id":"bundle","label":"Bundle product"},
+{"type":"text","id":"bundle_heading","label":"Bundle heading","default":"Can’t pick? Try all three."}],
+"max_blocks":4,
+"blocks":[{"type":"flavor","name":"Flavor","settings":[{"type":"product","id":"product","label":"Product"}]}],
+"presets":[{"name":"Pack builder"}]}
+{% endschema %}

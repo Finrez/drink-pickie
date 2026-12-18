@@ -1,0 +1,28 @@
+<section class="ph wrap" aria-labelledby="h-cart"><h1 id="h-cart">Your fridge, almost stocked.</h1></section>
+<section class="wrap" style="padding-bottom:var(--sec)">
+{%- if cart.item_count > 0 -%}
+  <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+    <ul class="cart-lines">
+      {%- for item in cart.items -%}
+        <li class="cart-line cardx">
+          {% if item.image %}{{ item.image | image_url: width: 240 | image_tag: alt: '', width: 120, height: 120, loading: 'lazy' }}{% endif %}
+          <div><h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2><p>{{ item.variant.title | escape }}{% if item.selling_plan_allocation %} · {{ item.selling_plan_allocation.selling_plan.name | escape }}{% endif %}</p></div>
+          <label class="qty"><span class="vh">Quantity for {{ item.product.title | escape }}</span><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric"></label>
+          <p class="line-price">{{ item.final_line_price | money }}</p>
+          <a class="link" href="{{ item.url_to_remove }}">Remove<span class="vh"> {{ item.product.title | escape }}</span></a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="cart-sum">
+      <p class="price">{{ cart.total_price | money }}</p>
+      {%- if cart.total_price < settings.free_shipping_cents -%}<p>Add {{ settings.free_shipping_cents | minus: cart.total_price | money }} more for free shipping.</p>{%- else -%}<p>Your order ships free.</p>{%- endif -%}
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" type="submit" name="update">Update</button><button class="btn" type="submit" name="checkout">Check out <span aria-hidden="true">→</span></button></div>
+    </div>
+  </form>
+{%- else -%}
+  <p class="lede">Your cart is empty. <a class="link" href="{{ settings.shop_collection.url | default: routes.all_products_collection_url }}">Pick a flavor →</a></p>
+{%- endif -%}
+</section>
+{% schema %}
+{"name":"Cart"}
+{% endschema %}

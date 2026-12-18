@@ -1,0 +1,8 @@
+<section class="sec ink" aria-labelledby="h-{{ section.id }}"><div class="wrap">
+  <h2 id="h-{{ section.id }}" class="rv" style="font-size:clamp(32px,4vw,56px);color:var(--lime);margin-bottom:32px">{{ section.settings.heading | escape }}</h2>
+  <ul class="quick">{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}"><b>{{ block.settings.question | escape }}</b><span>{{ block.settings.text | escape }}</span></a></li>{%- endfor -%}</ul>
+</div></section>
+{% schema %}
+{"name":"Quick answers","settings":[{"type":"text","id":"heading","label":"Heading","default":"Pickle juice, decoded."}],
+"blocks":[{"type":"answer","name":"Answer","settings":[{"type":"text","id":"question","label":"Question"},{"type":"text","id":"text","label":"Teaser"},{"type":"url","id":"link","label":"Link"}]}],"presets":[{"name":"Quick answers"}]}
+{% endschema %}

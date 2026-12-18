@@ -1,0 +1,6 @@
+<section class="ph wrap" aria-labelledby="h-s"><h1 id="h-s">Search</h1>
+<form action="{{ routes.search_url }}" method="get" role="search" style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><label class="vh" for="q">Search</label><input id="q" type="search" name="q" value="{{ search.terms | escape }}" style="min-height:52px;padding:0 18px;border:var(--line);border-radius:999px;font:inherit;flex:1 1 240px"><button class="btn" type="submit">Search</button></form></section>
+<section class="wrap" style="padding-bottom:var(--sec)">{%- if search.performed -%}<ol class="jlist">{%- for item in search.results -%}<li><a href="{{ item.url }}"><span class="n" aria-hidden="true">{{ forloop.index }}</span><div><h2>{{ item.title | escape }}</h2></div></a></li>{%- else -%}<li><p style="padding:20px 0">No results for “{{ search.terms | escape }}”.</p></li>{%- endfor -%}</ol>{%- endif -%}</section>
+{% schema %}
+{"name":"Search"}
+{% endschema %}

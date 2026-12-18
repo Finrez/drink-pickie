@@ -1,0 +1,10 @@
+<section class="sec" style="padding-top:0" aria-labelledby="h-{{ section.id }}"><div class="wrap">
+  <h2 id="h-{{ section.id }}" class="rv" style="font-size:clamp(36px,4.6vw,64px);line-height:1.02;max-width:14em;margin-bottom:40px">{{ section.settings.heading | escape }}</h2>
+  <div class="vs rv">
+    <div class="jar"><h3>{{ section.settings.left_title | escape }}</h3><ul>{% assign left_points = section.settings.left_points | newline_to_br | split: '<br />' %}{% for l in left_points %}{% if l != blank %}<li>{{ l | strip | escape }}</li>{% endif %}{% endfor %}</ul></div>
+    <div class="pk"><h3>{{ section.settings.right_title | escape }}</h3><ul>{% assign right_points = section.settings.right_points | newline_to_br | split: '<br />' %}{% for r in right_points %}{% if r != blank %}<li>{{ r | strip | escape }}</li>{% endif %}{% endfor %}</ul></div>
+  </div>
+</div></section>
+{% schema %}
+{"name":"Two-column compare","settings":[{"type":"text","id":"heading","label":"Heading"},{"type":"text","id":"left_title","label":"Left title","default":"Jar brine"},{"type":"textarea","id":"left_points","label":"Left points (one per line)"},{"type":"text","id":"right_title","label":"Right title","default":"PiCKiE"},{"type":"textarea","id":"right_points","label":"Right points (one per line)"}],"presets":[{"name":"Two-column compare"}]}
+{% endschema %}
