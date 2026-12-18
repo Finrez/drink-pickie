@@ -205,7 +205,7 @@ html.motion .ledger-wrap:not(.in) .lbar i{transform:scaleX(0)}
 .beats li::before{content:counter(b);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--lime);border:var(--line);display:grid;place-items:center;font:600 18px/1 Fredoka,sans-serif}
 .beats h3{font-size:24px;margin-bottom:8px}
 .beats p{color:var(--muted)}
-.pick{position:absolute;right:max(16px,calc((100vw - 1240px)/2));top:calc(var(--sec) - 20px);width:clamp(170px,19vw,260px);aspect-ratio:2/3;object-fit:contain;z-index:0}
+.pick{position:absolute;right:max(16px,calc((100vw - 1240px)/2));top:calc(var(--sec) - 20px);width:clamp(170px,19vw,260px);aspect-ratio:2/3;height:auto;object-fit:contain;z-index:0}
 .story .wrap{position:relative;z-index:1}
 .pullq{margin:64px 0 0;font:600 clamp(26px,3vw,40px)/1.2 Fredoka,sans-serif;max-width:22em;border-left:8px solid var(--lime);padding-left:24px}
 .pullq cite{display:block;font:500 16px/1.4 "DM Sans",sans-serif;margin-top:10px;font-style:normal;color:var(--muted)}
@@ -232,7 +232,7 @@ html.motion .ledger-wrap:not(.in) .lbar i{transform:scaleX(0)}
 .shop{position:relative}
 .shop-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
 .fridge{position:relative}
-.fridge img{width:100%;height:auto}
+.fridge img{width:100%;height:auto;border:var(--line);border-radius:var(--r);box-shadow:10px 10px 0 var(--ink);transform:rotate(-2deg)}
 .shop h2{font-size:clamp(44px,6vw,88px);letter-spacing:-.02em;line-height:1}
 .shop .lede{margin-top:16px;font-size:18px;max-width:30em}
 .ticket{margin-top:32px;background:var(--card);border:var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(20px,3vw,32px)}
@@ -470,7 +470,7 @@ footer li a:hover{text-decoration:underline}
 </section>
 
 <section class="sec story" id="story" aria-labelledby="h-story">
-  <img class="pick pop" src="https://drinkpickie.com/cdn/shop/files/pickie-agency-pick-a-side-no-nike.png?width=600" srcset="https://drinkpickie.com/cdn/shop/files/pickie-agency-pick-a-side-no-nike.png?width=320 320w, https://drinkpickie.com/cdn/shop/files/pickie-agency-pick-a-side-no-nike.png?width=600 600w" sizes="(max-width:980px) 150px, 300px" width="600" height="900" alt="Pick, the PiCKiE pickle mascot, in sunglasses and sneakers" loading="lazy">
+  <img class="pick pop" src="https://drinkpickie.com/cdn/shop/files/pickie-agency-pick-a-side-no-nike.png?width=560" srcset="https://drinkpickie.com/cdn/shop/files/pickie-agency-pick-a-side-no-nike.png?width=400 400w, https://drinkpickie.com/cdn/shop/files/pickie-agency-pick-a-side-no-nike.png?width=560 560w" sizes="(max-width:980px) 150px, 300px" width="600" height="900" alt="Pick, the PiCKiE pickle mascot, in sunglasses and sneakers" loading="lazy">
   <div class="wrap">
     <p class="big500 rv" aria-hidden="true"><span class="count" data-to="500">500</span><small>+</small></p>
     <h2 id="h-story" class="rv" style="--d:.08s">500+ taste tests. One crisp idea: the pickle drink we always wished existed.</h2>
