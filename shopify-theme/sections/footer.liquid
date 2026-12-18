@@ -1,7 +1,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <div><a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">{% render 'logo' %}</a><p class="f-say">{{ section.settings.tagline | escape }}</p></div>
+      <div><a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">{% render 'logo' %}</a><p class="f-say">{{ section.settings.tagline | escape }}</p>{%- if section.settings.join_text != blank -%}<p class="f-join">{{ section.settings.join_lead | escape }} <button type="button" class="btn" data-open-signup>{{ section.settings.join_text | escape }}</button></p>{%- endif -%}</div>
       {%- for i in (1..2) -%}
         {%- assign mk = 'menu_' | append: i -%}{%- assign tk = 'menu_' | append: i | append: '_title' -%}
         {%- assign m = section.settings[mk] -%}
@@ -24,6 +24,8 @@
 {% schema %}
 {"name":"Footer","settings":[
 {"type":"text","id":"tagline","label":"Tagline","default":"It’s okay to be PiCKiE."},
+{"type":"text","id":"join_lead","label":"Sign-up lead-in","default":"New flavors and drops, first."},
+{"type":"text","id":"join_text","label":"Sign-up button (opens the email pop-up)","default":"Join the pickle people"},
 {"type":"link_list","id":"menu_1","label":"Menu 1"},{"type":"text","id":"menu_1_title","label":"Menu 1 heading","default":"Shop"},
 {"type":"link_list","id":"menu_2","label":"Menu 2"},{"type":"text","id":"menu_2_title","label":"Menu 2 heading","default":"Learn"},
 {"type":"textarea","id":"disclaimer","label":"Disclaimer"}
