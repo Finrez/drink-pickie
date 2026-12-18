@@ -1,0 +1,48 @@
+<dialog class="signup" id="signup" aria-labelledby="su-h" aria-describedby="su-d" data-delay="{{ section.settings.delay }}" data-scroll="{{ section.settings.scroll }}" data-days="{{ section.settings.days }}" data-enabled="{{ section.settings.auto }}">
+  <div class="su-card">
+    <button type="button" class="su-x" data-close-signup aria-label="Close">✕</button>
+    <div class="su-art" aria-hidden="true">{%- if section.settings.image -%}{{ section.settings.image | image_url: width: 800 | image_tag: widths: '400, 800', sizes: '(max-width:640px) 60vw, 300px', alt: '', loading: 'lazy' }}{%- else -%}<img src="{{ 'pick-peek-800.webp' | asset_url }}" width="800" height="641" alt="" loading="lazy">{%- endif -%}</div>
+    <div class="su-body">
+      {%- form 'customer', id: 'su-form', class: 'su-step', novalidate: 'novalidate' -%}
+        {%- if form.posted_successfully? -%}<span data-joined hidden></span>{%- endif -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,popup">
+        <h2 id="su-h">{{ section.settings.heading | escape }}</h2>
+        <p id="su-d">{{ section.settings.text | escape }}</p>
+        {%- assign flavors = section.settings.flavors | split: ',' -%}
+        {%- if flavors.size > 0 -%}
+        <fieldset class="su-flav"><legend>{{ section.settings.flavor_q | escape }}</legend><div class="opts">
+          {%- for f in flavors -%}<div class="opt"><input type="radio" name="contact[note][flavor]" id="su-f{{ forloop.index }}" value="{{ f | strip | escape }}"><label for="su-f{{ forloop.index }}">{{ f | strip | escape }}</label></div>{%- endfor -%}
+        </div></fieldset>
+        {%- endif -%}
+        <label class="su-l" for="su-email">Email</label>
+        <div class="su-row"><input class="su-in" id="su-email" name="contact[email]" type="email" autocomplete="email" inputmode="email" required aria-describedby="su-err"{% if form.errors %} aria-invalid="true"{% endif %}><button class="btn" type="submit">{{ section.settings.button | escape }}</button></div>
+        <p class="su-err" id="su-err" role="alert"{% unless form.errors %} hidden{% endunless %}>{% if form.errors %}{{ form.errors | default_errors }}{% else %}Enter an email address like you@example.com.{% endif %}</p>
+        <p class="su-legal">{{ section.settings.legal | escape }} <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">privacy policy</a>.</p>
+      {%- endform -%}
+      <div class="su-step" data-step="done" hidden tabindex="-1">
+        <h2>{{ section.settings.done_heading | escape }}</h2>
+        <p>{{ section.settings.done_text | escape }}</p>
+        <a class="btn" href="{{ section.settings.done_link | default: routes.all_products_collection_url }}">{{ section.settings.done_button | escape }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+{% schema %}
+{"name":"Email sign-up pop-up","settings":[
+{"type":"checkbox","id":"auto","label":"Open automatically","default":true},
+{"type":"range","id":"delay","label":"Open after (seconds)","min":3,"max":60,"step":1,"default":12},
+{"type":"range","id":"scroll","label":"Or after scrolling (% of page)","min":10,"max":90,"step":5,"unit":"%","default":45},
+{"type":"range","id":"days","label":"Don’t show again for (days) after closing","min":1,"max":60,"step":1,"default":7},
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"heading","label":"Heading","default":"Join the pickle people."},
+{"type":"textarea","id":"text","label":"Text","default":"New flavors, restocks and pickle juice news in your inbox. No spam, unsubscribe anytime."},
+{"type":"text","id":"flavor_q","label":"Flavor question","default":"Which PiCKiE are you?"},
+{"type":"text","id":"flavors","label":"Flavor answers (comma separated, blank to hide)","default":"Dill Pickle, Pickle Lemonade, Spicy Mango, Not sure yet"},
+{"type":"text","id":"button","label":"Button","default":"Sign me up"},
+{"type":"text","id":"legal","label":"Consent line","default":"By signing up you agree to get marketing emails from PiCKiE. See our"},
+{"type":"text","id":"done_heading","label":"Success heading","default":"You’re in. Welcome to the pickle people."},
+{"type":"text","id":"done_text","label":"Success text","default":"Watch your inbox for new flavors and restocks. While you’re here:"},
+{"type":"text","id":"done_button","label":"Success button","default":"Stock your fridge"},
+{"type":"url","id":"done_link","label":"Success button link"}],
+"enabled_on":{"groups":["footer"]}}
+{% endschema %}

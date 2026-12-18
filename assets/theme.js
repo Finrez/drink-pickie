@@ -109,6 +109,37 @@ let go=false;const kick=()=>{if(!go){go=true;start()}};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(kick);setTimeout(kick,900);
 })();
 
+/* email sign-up modal: opens once after a delay or a scroll depth, remembers a dismissal */
+(()=>{
+const dlg=document.getElementById('signup');if(!dlg||typeof dlg.showModal!=='function')return;
+const ds=dlg.dataset,DELAY=(+ds.delay||12)*1e3,DEPTH=(+ds.scroll||45)/100,DAYS=+ds.days||7;
+const KEY='pickie-signup',get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}},set=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const form=dlg.querySelector('form'),done=dlg.querySelector('[data-step=done]'),email=dlg.querySelector('#su-email'),err=dlg.querySelector('#su-err');
+const native=!!dlg.querySelector('[name="contact[email]"]'),OK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+let opener=null;
+function open(by){if(dlg.open)return;opener=by||document.activeElement;dlg.showModal();setTimeout(()=>{(done.hidden?email:done).focus()},60)}
+function close(){if(dlg.open)dlg.close()}
+function success(){set({joined:Date.now()});form.hidden=true;done.hidden=false}
+dlg.addEventListener('close',()=>{const s=get()||{};if(!s.joined)set({...s,dismissed:Date.now()});if(opener&&opener.focus)opener.focus()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+dlg.querySelectorAll('[data-close-signup]').forEach(b=>b.addEventListener('click',close));
+document.querySelectorAll('[data-open-signup]').forEach(b=>b.addEventListener('click',()=>open(b)));
+form.addEventListener('submit',e=>{
+  const ok=OK(email.value);email.setAttribute('aria-invalid',!ok);err.hidden=ok;
+  if(!ok){e.preventDefault();email.focus();return}
+  if(native){set({joined:Date.now()});return} // Shopify posts the customer form and reloads
+  e.preventDefault();success();done.focus();
+});
+email.addEventListener('input',()=>{if(!err.hidden&&OK(email.value)){err.hidden=true;email.setAttribute('aria-invalid','false')}});
+if(dlg.querySelector('[data-joined]')){success();open();return}       // back from a successful Shopify post
+if(email.getAttribute('aria-invalid')==='true'){open();return}          // back from a Shopify error
+if(ds.enabled==='false')return;
+const s=get();if(s&&(s.joined||(s.dismissed&&Date.now()-s.dismissed<DAYS*864e5)))return;
+let fired=false;const auto=()=>{if(fired||document.documentElement.classList.contains('menu-open')||document.querySelector('dialog[open]'))return;fired=true;removeEventListener('scroll',onS);open()};
+const onS=()=>{const h=document.documentElement;if(scrollY/(h.scrollHeight-innerHeight||1)>DEPTH)auto()};
+setTimeout(auto,DELAY);addEventListener('scroll',onS,{passive:true});
+})();
+
 /* ===== PiCKiE Shopify theme modules ===== */
 (()=>{
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches;

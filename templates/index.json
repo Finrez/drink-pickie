@@ -14,7 +14,7 @@
             "color": "#D6F23B",
             "who": "For the serious pickle lover.",
             "taste": "Cucumber-forward, fresh dill and a salty, savory finish. The full pickle experience, made to sip ice cold.",
-            "facts": "2g sugar · 15 calories · 12 oz"
+            "facts": "2g sugar · 15 calories · 12 oz bottle"
           }
         },
         "flavor_2": {
@@ -24,7 +24,7 @@
             "color": "#FFE45C",
             "who": "For the pickle curious.",
             "taste": "Bright lemon, crisp cucumber, sweet + salty + tart. A brighter way into PiCKiE, with a little pickle twist.",
-            "facts": "16g sugar · 70 calories · 12 oz"
+            "facts": "16g sugar · 70 calories · 12 oz bottle"
           }
         },
         "flavor_3": {
@@ -34,7 +34,7 @@
             "color": "#FF9248",
             "who": "For the sweet-heat lover.",
             "taste": "Ripe mango, crisp cucumber and fresh dill with a cayenne finish.",
-            "facts": "9g sugar · 40 calories · 12 oz"
+            "facts": "9g sugar · 40 calories · 12 oz bottle"
           }
         }
       },
