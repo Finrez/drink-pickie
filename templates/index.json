@@ -40,7 +40,9 @@
         "flavor_3"
       ],
       "settings": {
-        "heading": "Pick your personality."
+        "heading": "Pickle juice you actually want to drink.",
+        "pills": "5 electrolytes, Real cucumber & dill, A full 12 oz",
+        "kicker": "Pick your personality:"
       }
     },
     "sipper": {
