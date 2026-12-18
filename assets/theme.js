@@ -91,7 +91,7 @@ function frame(t){
   });
   const sw=cl((t-4.35)/.7);if(sw>0&&sw<1){const c=-geo.fs*.4+sw*geo.fs*3.4;L=c-geo.fs*.4;R=c+geo.fs*.4;op=1}
   jw.style.transform+=` translateY(${(squash*geo.fs*.035).toFixed(2)}px) scale(${(1+squash*.03).toFixed(3)},${(1-squash*.05).toFixed(3)})`;
-  zap.style.opacity=op.toFixed(3);zap.style.clipPath=`inset(0 calc(100% - ${Math.max(0,R).toFixed(1)}px) 0 ${Math.max(0,L).toFixed(1)}px)`;
+  zap.style.opacity=op.toFixed(3);zap.style.clipPath=`inset(-.4em calc(100% - ${R.toFixed(1)}px) -.5em ${L.toFixed(1)}px)`;
   const bk=sp((t-2.3)/.9);badge.style.transform=`scale(${bk.toFixed(3)}) rotate(${((1-bk)*-30+8).toFixed(2)}deg)`;num.textContent=Math.round(tally).toLocaleString('en-US');
   const sb=sp((t-4.35)/.8);sub.style.opacity=cl((t-4.35)/.15);sub.style.transform=`scale(${(1.3-.3*sb).toFixed(3)})`;
   band.style.opacity=cl((t-.6)/.4);
