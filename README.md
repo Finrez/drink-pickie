@@ -2,7 +2,7 @@
 
 A single-file homepage concept for [drinkpickie.com](https://drinkpickie.com), built from PiCKiE's own copy, label data, products and photos.
 
-**Live preview:** https://drink-pickie.vercel.app
+**Live preview:** {{URL}}
 
 ![OG preview](og/og-preview.gif)
 
@@ -42,14 +42,17 @@ A single-file homepage concept for [drinkpickie.com](https://drinkpickie.com), b
 - "Not a shot. A sipper." full-bleed ruler that fills to 12 oz.
 - Side-by-side nutrition ledger built from the three real labels, with totals for all five electrolytes (Dill 2,230 mg · Lemonade 2,030 mg · Mango 2,095 mg, summed from the printed label values), plus full ingredient lists.
 - Filmstrip of PiCKiE's own lifestyle photos, captioned with their own occasions.
-- "500+" story with Pick and the founders' three beats.
+- "500+" story with a waving rubber-hose Pick and the founders' three beats.
 - Reviews as speech bubbles with the real rating breakdowns and the FDA disclaimer beside them.
-- Pack builder (flavor × 6/12/18/24 with real per-bottle prices, ships-free flags, subscribe 13%) that hands off to the existing Shopify product pages; Triple Threat bundle $58.99 → $56.04.
+- Rubber-hose Pick holding up a bottle beside the pack builder (flavor × 6/12/18/24 with real per-bottle prices, ships-free flags, subscribe 13%) that hands off to the existing Shopify product pages; Triple Threat bundle $58.99 → $56.04.
 - FAQ rewritten from the site's own answers, now covering all three flavors, with the contact email.
 - Mobile: own phone composition, sticky quick-links tab bar (Flavors / Label / Reviews + Shop) that rises in after load, scroll-spy states.
 
+## Pick, redrawn as a rubber-hose cartoon
+Pick appears twice: waving beside the "500+" story, and holding up a bottle on a lime card next to the pack builder. Both are a proposed rubber-hose take on PiCKiE's mascot, hand-built in SVG: noodle arms and legs, white four-finger gloves, pie-cut eyes, big sneakers and the backwards "P" cap. They bounce, wave and blink, animated in code with one rAF loop that only runs while Pick is on screen; with reduced motion he holds still. This is a concept to approve with PiCKiE's illustrator, not their current mascot art.
+
 ## Images
-All imagery is PiCKiE's own (bottle shots, lifestyle photos, Pick illustrations), hotlinked from their Shopify CDN with width transforms and `srcset`. Move them to the new host at launch. No generated imagery was used: the brand's agency illustrations already do this job, and this build environment could not download FLORA output files.
+All other imagery is PiCKiE's own (bottle shots, lifestyle photos), hotlinked from their Shopify CDN with width transforms and `srcset`. Move them to the new host at launch. No generated imagery was used: the brand's agency illustrations already do this job, and this build environment could not download FLORA output files.
 
 ## Pattern references (Mobbin)
 - MANA Yerba Maté — color-block flavor sections; borrowed the idea of a flavor owning the whole screen color (here driven by the index instead of a grid).
@@ -72,4 +75,4 @@ Tokens on `:root` (8/12/16/24/32/48/64 + fluid section padding), body 1.65 line 
 `index.html` · `logo.svg` · `favicon.svg` · `apple-touch-icon.png` · `icon-192.png` · `icon-512.png` · `site.webmanifest` · `og/og-video.mp4` · `og/og-image.jpg` · `og/og-preview.gif` · `og/og-video.html` (deterministic `render(t)` source).
 
 ## Social preview & metadata
-`og:url` and the canonical point at **https://drink-pickie.vercel.app** until launch so Facebook/LinkedIn scrape this preview (with the 8-second 60 fps video) instead of the old site. At launch, find-and-replace `https://drink-pickie.vercel.app` with `https://drinkpickie.com` and re-run the URL through the Facebook Sharing Debugger.
+`og:url` and the canonical point at **{{URL}}** until launch so Facebook/LinkedIn scrape this preview (with the 8-second 60 fps video) instead of the old site. At launch, find-and-replace `{{URL}}` with `https://drinkpickie.com` and re-run the URL through the Facebook Sharing Debugger.
