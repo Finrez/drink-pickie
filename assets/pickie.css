@@ -585,7 +585,7 @@ html.motion .e5:not(.in) .lbar i{transform:scaleX(0)}
 .jh-art{position:relative;justify-self:center;width:min(100%,460px)}
 .jh-pick{display:block;width:100%;height:auto;position:relative;z-index:2;transform-origin:50% 95%}
 .jh-shadow{position:absolute;left:12%;right:8%;bottom:-8px;height:28px;border-radius:50%;background:var(--ink);opacity:.16;z-index:1}
-.jh-badge{position:absolute;left:-30%;top:auto;bottom:16%;z-index:3;width:clamp(136px,13vw,184px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-content:center;text-align:center;font:600 clamp(14px,1.15vw,17px)/1.12 Fredoka,sans-serif;transform:rotate(8deg);padding:10px}
+.jh-badge{position:absolute;left:-34%;top:2%;bottom:auto;z-index:3;width:clamp(136px,13vw,184px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-content:center;text-align:center;font:600 clamp(14px,1.15vw,17px)/1.12 Fredoka,sans-serif;transform:rotate(8deg);padding:10px}
 .jh-badge b{display:block;font-size:2.5em;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .jh-badge small{display:block;font-size:.82em;color:var(--paper);margin-top:3px}
 .jh-fx{position:absolute;inset:0;pointer-events:none;z-index:6}
