@@ -3,7 +3,7 @@
     <h2 id="h-{{ section.id }}" class="rv">{{ section.settings.heading | newline_to_br }}</h2>
     <p class="lede rv" style="--d:.08s">{{ section.settings.lede | escape }}</p>
     <div class="ruler rv" role="img" aria-label="A gauge filling to {{ section.settings.ounces }} ounces">
-      <div class="track"><div class="fill"></div><span class="oz" aria-hidden="true"><span class="count" data-to="{{ section.settings.ounces }}">{{ section.settings.ounces }}</span> oz</span></div>
+      <div class="track"><div class="fill"></div><span class="oz" aria-hidden="true"><span class="count" data-to="{{ section.settings.ounces }}">{{ section.settings.ounces }}</span> oz</span><span class="oz-ink" aria-hidden="true"><span class="oz"><span class="count" data-to="{{ section.settings.ounces }}">{{ section.settings.ounces }}</span> oz</span></span></div>
       <div class="ticks" aria-hidden="true" style="grid-template-columns:repeat({{ section.settings.ounces }},1fr)">{% for i in (1..section.settings.ounces) %}<span>{% if forloop.last %}{{ section.settings.end_label | escape }}{% else %}{{ i }}{% endif %}</span>{% endfor %}</div>
     </div>
     <ul class="sip-notes">
