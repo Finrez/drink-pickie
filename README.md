@@ -38,8 +38,7 @@ A single-file homepage concept for [drinkpickie.com](https://drinkpickie.com), b
 12. Testimonials mention recovery and leg cramps; keep the FDA disclaimer right next to them (the redesign does).
 
 ## What's in the redesign
-- "Pick your personality." lineup: all three flavors side by side as tilted flavor-color cards (bottle, personality, taste, sugar/calories, 6-pack price, shop link); stacks on phones.
-- Email sign-up pop-up on every page ("Join the pickle people."): native `<dialog>`, opens once after 12 s or 45% scroll, never over the open menu, remembers a close for 7 days, optional flavor question, inline email validation, success step, Escape/backdrop close with focus returned; bottom sheet on phones. Footer button reopens it.
+- Flavor index hero with arrow/Home/End keys, color flood and bottle swap; panel height reserved so nothing jumps.
 - "Not a shot. A sipper." full-bleed ruler that fills to 12 oz.
 - Side-by-side nutrition ledger built from the three real labels, with totals for all five electrolytes (Dill 2,230 mg · Lemonade 2,030 mg · Mango 2,095 mg, summed from the printed label values), plus full ingredient lists.
 - Filmstrip of PiCKiE's own lifestyle photos, captioned with their own occasions.
@@ -87,7 +86,6 @@ Tokens on `:root` (8/12/16/24/32/48/64 + fluid section padding), body 1.65 line 
 - Confirm the free-shipping threshold ($45 vs $35) and that subscribe & save is 13% on every flavor.
 - Electrolyte totals are sums of the label values; confirm the brand is comfortable showing them.
 - Review stats are from the product pages (Dill 39 reviews / 95% five-star; Lemonade 25 / 84%); Spicy Mango has none yet.
-- The static preview's sign-up pop-up only shows the success step; on Shopify it posts the real customer form (tags `newsletter,popup`). Connect Klaviyo or Shopify Email to send the welcome message, and confirm whether to add an offer.
 - The pack builder links to product pages; wire it to Shopify variant IDs / cart permalinks in the theme.
 
 ## Files
